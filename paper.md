@@ -92,7 +92,7 @@ the two-petal heat-kernel product collapses under extended-gauge averaging to th
 witness theorems are machine-checked in a standalone zero-Mathlib Lean 4.36.0 library
 (-DwarningAsError=true, zero sorry, zero native_decide, axioms strictly within
 [propext, Classical.choice, Quot.sound]), corroborated by an AST-audited zerofloat Python/SymPy suite (6 suites, 7/7 pytest -W error) in public MIT repository
-https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2 (tag v1.0.1).
+https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2 (tag v1.0.2).
 
 1
 
@@ -397,8 +397,7 @@ Proof. For (i), (a1 x)(a3 x)−1 = a1 xx−1 a−1
 3 = a1 a3 and similarly for Ey ; r(s(u, v)) = (u · 1 , v ·
 −1
 −1
-−1
-1 ) = (u, v), while Ea−1 (Oa−1 (a)) = (a1 a3 , a2 a4 , 1, 1) = c(a). For (ii), if r(a) = r(b) then
+1−1 ) = (u, v), while Ea−1 (Oa−1 (a)) = (a1 a3 , a2 a4 , 1, 1) = c(a). For (ii), if r(a) = r(b) then
 3
 
 4
@@ -424,14 +423,23 @@ k
 H denote the k-fold product Haar probability measure on G .
 (i) Haar-measure preservation: Both half-actions Ox , Ey preserve µ⊗4
 H , the global trivialization
+⊗2
+⊗2
+,
+and
+the quotient map satisfies
+⊗
+µ
+)
+=
+µ
+Ψ is a C ∞ -diffeomorphism satisfying Ψ∗ (µ⊗4
+H
+H
+H
 ⊗4
 ⊗2
-⊗2
-∞
-Ψ is a C -diffeomorphism satisfying Ψ∗ (µH ) = µH ⊗ µH , and the quotient map satisfies
-⊗2
-r∗ (µ⊗4
-H ) = µH .
+r∗ (µH ) = µH .
 (ii) Regularity and Lp descent: For every pointwise class F ∈ {C 0 , C k (k ∈ N ∪
 {∞}), Borel measurable, O(•)} (where O denotes the algebra of representative / matrixcoefficient functions), a function f : G4 → C is extended-gauge-invariant and belongs
 to F(G4 ) if and only if f¯ := f ◦ s ∈ F(G2 ) and f = f¯ ◦ r. For 1 ≤ p ≤ ∞, letting
@@ -441,7 +449,7 @@ p
 ¯
 ¯
 Lpext (G4 , µ⊗4
-H ) := {f ∈ L (G ) : ∀(x, y) ∈ G , f ◦ Ox ◦ Ey = f a.e.}, the pullback f 7→ f ◦ r is
+H ) := {f ∈ L (G ) : ∀(x, y) ∈ G , f ◦ Ox ◦ Ey = f a.e.}, the pullback f 7→ f ◦ r
 ∼
 p
 ⊗2
@@ -449,20 +457,22 @@ p
 p
 2
 4
-an isometric isomorphism L (G , µH ) −
-→ Lext (G , µH ) whose inverse sends f to the µ⊗2
-H R
+is an isometric isomorphism L (G , µH ) −
+→ Lext (G , µH ) whose inverse sends f to the
+R
+⊗2
 e
-a.e. well-defined orbit average f (u, v) := G2 f (vgo , uge , go , ge ) dµH (go ) dµH (ge ) (coinciding
-with (Πext f ) ◦ s on the everywhere-invariant representative Πext f ).
+µH -a.e. well-defined orbit average f (u, v) := G2 f (vgo , uge , go , ge ) dµH (go ) dµH (ge ) (coinciding with (Πext f ) ◦ s on the orbit-averaged representative Πext f defined in (iv), fixed to
+0 on the µ⊗2
+H -null fiber set where the fiber integral may fail to converge for arbitrary Borel
+representatives).
 (iii) Integral reduction: For every extended-gauge-invariant f ∈ L1 (G4 , µ⊗4
 H ),
 Z
-G
+G4
 
 f (a) dµ⊗4
 H (a) =
-4
 
 Z
 G2
@@ -493,10 +503,8 @@ Then Πext is the orthogonal projection (Π2ext = Πext
 R
 2
 4
-e
-e
 Lext (G ), factors as Πext
-f = f ◦ r with fR(u, v) = G2 f (vgo , uge , go , ge ) dµH (go ) dµH (ge ),
+f = fe ◦ r with feR(u, v) = G2 f (vgo , uge , go , ge ) dµH (go ) dµH (ge ),
 R
 ⊗4
 and preserves integrals: G4 (Πext f ) dµ⊗4
@@ -508,24 +516,22 @@ Proof. (i) On G4 , Ox and Ey are right translations by (x, 1, x, 1) and (1, y, 1
 H . For any bounded Borel H : G × G → C, Tonelli–Fubini and right-invariance of µH under
 u 7→ uge−1 and v 7→ vgo−1 at fixed (ge , go ) = (a4 , a3 ) give
 Z
+G
 
 H(Ψ(a)) dµ⊗4
 H (a) =
-G4
+4
 =
-
-Z
 
 Z
 
-
-
+Z
 2
-ZG Z G
 
+ZG Z
 G2
 
-G2
+
 
 
 H (a2 a−1
@@ -533,7 +539,9 @@ H (a2 a−1
 ), (a4 , a3 ) dµH (a2 ) dµH (a1 )
 4
 3
-2
+G2
+
+G2
 
 dµH (a4 ) dµH (a3 )
 
@@ -1212,21 +1220,21 @@ X
 (iii) On the two-coordinate Ward chart, Fierz contraction (21) and the SU(2) trace-skein law (18)
 yield the exact single-trace Ward closure (matching [4]):
 1
-1 rev
 1
+1 rev
 (2) 
 split
+(a) = − Wα,β (a) − Wα,β
 (a).
 M12 Wβ,α (r(a)) = Wα,β (a) − Wα,β
-(a) = − Wα,β (a) − Wα,β
 4
 4
 2
 
 (28)
 
-Consequently, whenever a3 a−1
 ∈ {±I2 } (in particular on the canonical section s(u, v) =
+Consequently, whenever a3 a−1
 4
 P
 (2)
@@ -1236,13 +1244,10 @@ P
 ̸= 0 on Witness W4
 center slice the two operators differ generically (e.g., exact gap − 1950
 in Section 6).
-Proof. Combining (23) and (24) (noting D1,k acts only on a1 and commutes with
+Proof. Combining (23) and (24) (noting D1,k acts only on a1 and commutes with R(a4 ))
 P
-−1
-T
-On
-R(a4 )) yields
-k R(a3 )mk R(a4 )lk = (R(a3 )R(a4 ) )ml = R(a3 a4 )ml , proving (26).
+yields k R(a3 )mk R(a4 )lk = (R(a3 )R(a4 )T )ml = R(a3 a−1
+4 )ml , proving (26). On Wα,β (a) =
 −1
 αa
 ),
@@ -1252,56 +1257,29 @@ inserts
 X
 immediately
 to
-the
-right
-of
-a2
-βa
+the right of a2 and a1 , producβa
 a
-Wα,β (a) = tr2 (a−1
+tr2 (a−1
 1
-2
-1,k
-2,k
+2 4
+1,k 2,k
 k
-4
-3 P
-−1
-−1
-1
-cross by (21), estabαa
-)X
-)
-=
-βa
-)X
-(a
-tr
-((a
-and a1 , producing
-W
-−
-W
-1
-2
-k
-k 4
-k 2
 3
-α,β
-4 α,β
+P
+−1
+−1
+1
+cross
+ing k tr2 ((a3 βa2 )Xk (a4 αa1 )Xk ) = 4 Wα,β − Wα,β by (21), establishing (27). Similarly,
 (2)
 
 1
-split =
-lishing (27).
-Similarly, M12 Wβ,α (u, v) =
+split = − 1 W − 1 W rev . The centerM12 Wβ,α (u, v) =
 k tr2 ((βu)Xk (αv)Xk ) = 4 W − W
-1
-1
-The center-slice equality follows from Theorem 4.1.
-All iden− 4 W − 2 W rev .
-tities are machine-checked in Lean (mixed_bare_operator_fierz_and_adjoint_twist,
+4
+2
+slice equality follows from Theorem 4.1. The algebraic edge-insertion specializations of (27)–
+(28) on Wα,β are machine-checked in Lean (mixed_bare_operator_fierz_and_adjoint_twist,
 mixed_diagonal_slice_and_left_generator_descent).
 
 P
@@ -1352,7 +1330,8 @@ Every polynomial in the quaternion coordinates q = (q0 , q1 , q2 , q3 ) ∈ S 3 
 rational S 3 Haar integral given by the Beta-function moment formula: IH (q0e0 q1e1 q2e2 q3e3 ) = 0
 10
 
-whenever any ei is odd, and for even exponents (2a, 2b, 2c, 2d) with s = a + b + c + d,
+whenever any ei is odd, and for even exponents (2a, 2b, 2c, 2d) with s = a + b + c + d (using the
+standard convention (−1)!! := 1),
 IH q02a q12b q22c q32d =
 
 
@@ -1389,31 +1368,43 @@ Then IH
 
 R
 
-3
-6
-5
-1
 ≤5 6
-= ,
-IH (q06 ) = ,
 IH
-(q0 ) − IH (q06 ) = + ̸= 0.
-(32)
+(q0 ) =
+
+6
+3
+= ,
 32
 64
+
+IH (q06 ) =
+
+5
+,
 64
+
+≤5 6
+IH
+(q0 ) − IH (q06 ) = +
+
+1
+̸= 0.
 64
+
+(32)
+
 Proof. Sign-flip and coordinate-permutation symmetries of 2T annihilate every monomial with
 an odd exponent and make all coordinate permutations equal. On the remaining even monomials
-≤5 4
 ≤5
 ≤5 2
-= 41 , IH
-(q0 ) = 2·1+16·(1/16)
-= 18 , and
+≤5 4
 of degree ≤ 4: IH
 (1) = 1, IH
 (q0 ) = 2·1+16·(1/4)
+= 41 , IH
+(q0 ) = 2·1+16·(1/16)
+= 18 , and
 24
 24
 ≤5 2 2
@@ -1425,18 +1416,14 @@ IH
 24
 ≤5 6
 3
-= 32
-while (30)
 all 126 monomials audited in SymPy Suite 5). At degree 6, IH
 (q0 ) = 2+16/64
+= 32
+while (30)
 24
 5·3·1
 5
 gives 23 ·4! = 64 .
-≤5 6
-IH
-(q0 ) =
-
 ≤5
 Applying IH
 yields a striking two-way annihilation law for the bare mixed edge operator
@@ -1462,19 +1449,17 @@ tr
 tr
 (z
 2
-2
-2
 H
-SU(2)
-4
+SU(2) 2
+4 2
 cross
 Πext Wα,β
 (a) =
 
 
 
-1
 1 (2)
+1
 Wα,β (a) = Wβ,α (r(a)).
 4
 4
@@ -1501,17 +1486,30 @@ In particular, on Wα,β , (34) holds simultaneously via (a) averaging R(a3 a−
 4 ) to 0
 1
 cross ) = 1 W
+in (27) and (b) cancelling Πext ( 41 Wα,β − Wα,β
 −
 W
 =
 0
 via (33).
-in (27) and (b) cancelling Πext ( 41 Wα,β − Wα,β
-4 α,β
-4 α,β
-P
-rev
-Hence ⟨Wα,β , k D1,k D2,k Wα,β ⟩L2 (SU(2)4 ) = 0, whereas on the canonical Ward slice
+α,β
+α,β
+4
+4
+rev , P D D W
+Hence ⟨Wα,β
+⟩
+=
+0,
+whereas
+on
+the
+canonical
+Ward
+slice
+2
+4
+k 1,k 2,k α,β L (SU(2) )
 (2),rev
 
 ⟨Wβ,α
@@ -1519,46 +1517,9 @@ Hence ⟨Wα,β , k D1,k D2,k Wα,β ⟩L2 (SU(2)4 ) = 0, whereas on the canonic
 (2)
 
 3
-, M12 Wβ,α ⟩L2 (SU(2)2 ) = − 32
 ̸= 0.
+, M12 Wβ,α ⟩L2 (SU(2)2 ) = − 32
 
-Proof. Parts
-(i)–(ii)
-have
-degree
-≤
-2
-in
-the
-integration
-vari≤5
-able,
-so
-IH
-is
-exact
-and
-certifies
-both
-directly
-(Lean
-haarDeg5_adjoint_SO3_average_zero,
-haarDeg5_weingarten_and_piExt_wilsonCross,
-piExt_annihilates_bare_mixed_operator). For (34), under Ox Ey , r(a) is fixed while
-2
-h = a3 a−1
-is replaced by a3 xy −1 a−1
-4
-4 , whose Haar distribution over (x, y) ∈ SU(2) is µH ;
-integrating
-(26) against dµH (h) annihilates every entry by (i). Finally, the exact L2 (SU(2)2 )
-R
-1
-1
-1 1
-3
-pairing tr2 (uv −1 )[− 41 tr2 (uv)− 12 tr2 (uv −1 )] dµ⊗2
-H = − 4 (− 8 )− 2 ( 4 ) = − 32 (SymPy Suite 5).
 11
 
 2
@@ -1626,6 +1587,49 @@ Theorem 3.3, vanishing uniquely at N = 2 and strictly positive for all N ≥ 3. 
 angle dependence of the bare mixed edge operator k D1,k D2,k WI,I along h(θ) = exp(−θX3 ) at
 fixed quotient (u, v) = (( 35 , 54 , 0, 0), ( 12 , 12 , 12 , 12 )); it matches the Ward operator M12 W (2) (r(a)) at
 the center h = ±I (θ ∈ {0, 2π}) while averaging to 0 over the extended-gauge orbit.
+Proof. Parts
+(i)–(ii)
+have
+degree
+≤
+2
+in
+the
+integration
+vari≤5
+able,
+so
+IH
+is
+exact
+and
+certifies
+both
+directly
+(Lean
+haarDeg5_adjoint_SO3_average_zero,
+haarDeg5_weingarten_and_piExt_wilsonCross,
+piExt_annihilates_bare_mixed_operator). For (34), under Ox Ey , r(a) is fixed while
+2
+is replaced by a3 xy −1 a−1
+h = a3 a−1
+4 , whose Haar distribution over (x, y) ∈ SU(2)
+4
+is µH ; integrating (26) against dµH (h) annihilates every entry by (i).
+Finally, shift−1 u, α−1 v) by Haar invariance yields the exact L2 (SU(2)2 ) pairing
+ing
+(u,
+v)
+→
+7
+(β
+R
+1
+1
+1 1
+3
+tr2 (uv −1 )[− 41 tr2 (uv) − 21 tr2 (uv −1 )] dµ⊗2
+H = − 4 (− 8 ) − 2 ( 4 ) = − 32 (SymPy Suite 5).
 Finally, we determine the complete representation-theoretic structure of L2ext (SU(2)4 ) and
 the exact action of Πext on two-petal character products and Yang–Mills heat kernels. For
 n ∈ N, let Vn/2 be the (n + 1)-dimensional irreducible spin-n/2 representation of SU(2) with
@@ -1686,7 +1690,9 @@ n+1
 
 Proof. (i) Right multiplication by (x, y) ∈ SU(2)2 acts on Dj1 (a1 ) ⊗ Dj2 (a2 ) ⊗ Dj3 (a3 ) ⊗ Dj4 (a4 )
 via Vj1 ⊗ Vj3 (for x) and Vj2 ⊗ Vj4 (for y). By Schur’s lemma and self-duality of SU(2) irreps,
-dim(Vj1 ⊗ Vj3 )SU(2) = δj1 ,j3 and dim(Vj2 ⊗ Vj4 )SU(2) = δj2 ,j4 , with unique invariant contractions
+12
+
+dim(Vj1 ⊗ Vj3 )SU(2) = δj1 ,j3 and dim(Vj2 ⊗ Vj4 )SU(2) = δj2 ,j4 , with unique invariant contractions
 −1
 producing matrix entries of a1 a−1
 3 and a2 a
@@ -1694,26 +1700,21 @@ producing matrix entries of a1 a−1
 L
 P
 2j
-⊗4 SU(2)
-SU(2) = 2j + 1. (ii) Under O E
-∼
-Vj ⊗ Vj = k=0 Vk , so dim(Vj )
-= 2j
-x y
-k=0 dim(Vk ⊗ Vk )
+2j
+Vj ⊗ Vj ∼
+= k=0 Vk , so dim(Vj⊗4 )SU(2) = k=0 dim(Vk ⊗ Vk )SU(2) = 2j + 1. (ii) Under Ox Ey
 −1
-−1
-−1
-with z = yx , A = a3 βa2 , B = a4 αa1 , the orbit integral reduces by right-invariance of µH
+with z = yx−1 , A = a−1
+3 βa2 , B = a4 αa1 , the orbit integral reduces by right-invariance of µH
 R
 P
 n/2
 n/2
 to SU(2) χn (Az) χm (z −1 B) dµH (z). Writing χn (Az) = p,q Dpq (A)Dqp (z) and χm (z −1 B) =
 R
-m/2
-m/2
 n/2
+m/2
+m/2
 m/2
 r,s Dsr (z)Dsr (B) and applying Peter–Weyl orthogonality SU(2) Dqp (z)Dsr (z) dµH (z) =
 n/2
@@ -1726,9 +1727,7 @@ n+1 δqs δpr gives n+1
 
 P
 
-12
-
-additionally proved purely algebraically in Lean (haarDeg5_character_convolution_012) via
+additionally proved purely algebraically in Lean (haarDeg5_character_convolution_012) via
 the quartic isotropic law haarDeg5_quartic_isotropic, and verified symbolically for all 25
 pairs 0 ≤ n, m ≤ 4 (degree ≤ 8) in SymPy Suite 6.
 Corollary 5.4 (Two-petal heat-kernel orbit collapse and alternating area annihilation). Let
@@ -1736,8 +1735,8 @@ n(n+2)
 
 ∞
 − 4 t
-pt (g) :=
-χn (g) (t > 0) be the normalized SU(2) heat kernel (solvn=0 (n + 1)e
+χn (g) (t > 0) be the normalized SU(2) heat kernel (solvpt (g) :=
+n=0 (n + 1)e
 ing ∂t pt = ∆SU(2) pt ), and define the two-petal Yang–Mills probability density ρt1 ,t2 (a) :=
 −1
 4
@@ -1803,51 +1802,22 @@ n+1
 (n + 1)e−cn (t1 +t2 ) χn (βuαv) = pt1 +t2 (βuαv).
 
 n=0
-
-By self-adjointness of Πext and Πext F = F , Eρt1 ,t2 [F ] = ⟨F, ρt1 ,t2 ⟩ = ⟨F, Πext ρt1 ,t2 ⟩, which
-depends on (t1 , t2 ) solely through t1 + t2 , forcing (∂t1 − ∂t2 )Eρt1 ,t2 [F ] =
-0. The closed-form
+1
+∞
+By Fubini’s theorem, right-invariance
+of µ⊗4
+H underROx Ey , and boundedness of ρt1 ,t2 (L –L
 R
+⊗4
+⊗4
+duality), Eρt1 ,t2 [F ] = SU(2)4 F (a) ρt1 ,t2 (a) dµH = SU(2)4 F (a) (Πext ρt1 ,t2 )(a) dµH , which depends on (t1 , t2 ) solely through t1 + t2 , forcing (∂t1 − ∂t2 )Eρt1 ,t2 [F ] =R 0. The closed-form
 expectations
-follow
-by
-setting
-X
-=
-βu,
-Y
-=
-αv,
-W
-=
-XY
-and
-using
-tr
-2 (W )pT (W ) dµH =
-R
+follow by setting XR = βu, Y = αv, W = XY and using tr2 (W )pT (W ) dµH =
 1R
 −3T /4 ,
-−1 W ) dµ (X) = 1 tr (W ), and (18).
-χ
-(W
-)p
-(W
-)
-dµ
-=
-e
-tr
-(X)tr
-(X
-2
-2
-1
-T
-H
-H
-2
-4 2
+tr2 (X)tr2 (X −1 W ) dµH (X) = 14 tr2 (W ), and (18).
+2 χ1 (W )pT (W ) dµH = e
+
 Remark 5.5 (Meaning of κ = 2 and why four distinct faces are structurally necessary). In
 the Driver–Hall–Kemp normalization [2] (and our companion Ward record [4]), the quadratic
 Casimir of the fundamental SU(2) representation with Xk = 2i σk is − 34 , while the planar
@@ -1856,7 +1826,9 @@ P
 −κ 3k=1 E[D1,k D2,k F ] with normalization factor κ = 2 (reflecting tr2 (Xa Xb ) = − 14 δab versus
 the unit-norm Killing inner product ⟨Xa , Xb ⟩ = 21 δab , as verified on the nested figure-eight benchmark in [4]). Corollary 5.4 gives an exact geometric explanation of why a two-petal density ρt1 ,t2
 cannot support a nonzero alternating area variation on extended-gauge-invariant observables:
-its projection Πext ρt1 ,t2 = pt1 +t2 (βuαv) depends only on the summed area t1 + t2 . Moreover,
+13
+
+its projection Πext ρt1 ,t2 = pt1 +t2 (βuαv) depends only on the summed area t1 + t2 . Moreover,
 P
 Theorem 5.2(iii) (Πext ( k D1,k D2,k W ) = 0) does not contradict the four-face Makeenko–Migdal
 identity: the true four-face Yang–Mills density is only ordinary-vertex-gauge-invariant (Vx ), not
@@ -1864,9 +1836,7 @@ P
 extended-gauge-invariant, so its pairing with k D1,k D2,k W does not factor through Πext . Generating a genuine alternating area variation strictly requires four distinct faces coupled to the
 exterior arcs α, β beyond the local two-petal reduction.
 
-13
-
-6
+6
 
 Exact Rational Witnesses, Lean 4.36.0 Architecture, and
 Zero-Float Audit
@@ -1915,13 +1885,12 @@ y ⋆ = ( 12
 13 , 13 , 0, 0). For the non-diagonal SU(3) check in Witness W2, we take the rational rotation matrices P3 = diag(R3/5,4/5 , 1) and Q3 = diag(1, R5/13,12/13 ) ∈ SO(3) ⊂ SU(3) (where
 
 −1
-11
 23
 158
+11
 Rc,s = sc −s
 c ), giving tr3 (P3 ) = 15 , tr3 (Q3 ) = 39 , tr3 (P3 Q3 ) + tr3 (P3 Q3 ) = 195 , and ex32
-act skein defect − 585
-̸= 0. Table 3 summarizes all six certified witness suites reproduced in
+act skein defect − 585 ̸= 0. Table 3 summarizes all six certified witness suites reproduced in
 data/exact_verification_report.json.
 Table 3: Summary of exact rational and symbolic certificates across all six verification suites
 (zero floating-point operations; all Lean witnesses verified with zero native_decide).
@@ -1984,12 +1953,12 @@ N = 5 : 25
 79
 Base & Vx⋆ : 130
 ; odd defect
-219
 8559
-; even defect − 1690
-− 16250
-1117
-Bare = twisted = − 2600 ;
+219
+− 16250 ; even defect − 1690
+Bare = twisted = − 1117
+;
+2600
 199
 511
 ; gap = − 1950
@@ -2002,11 +1971,11 @@ M12 = − 1560
 deg 6 gap + 64
 ;
 3
-rev
-⟨W , M12 W ⟩ = − 32
+⟨W rev , M12 W ⟩ = − 32
 vs. 0
-δnm
-Exact n+1 χn (AB) for 25 pairs
+nm
+Exact δn+1
+χn (AB) for 25 pairs
 (0 ≤ n, m ≤ 4); (∂t1 − ∂t2 )E = 0
 
 Lean witness_W1_orbit_and_skein +
@@ -2036,19 +2005,19 @@ Lean (n, m ≤ 2) + SymPy Suite 6
 
 Reproducibility and public repository. All source artifacts are released under the MIT
 license at https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2 (release
-tag v1.0.1, with automated GitHub Actions CI verifying both Lean 4.36.0 and Python/pytest
+tag v1.0.2, with automated GitHub Actions CI verifying both Lean 4.36.0 and Python/pytest
 on main and release tags):
 • lean/SU2CrossingExtendedGauge.lean and lean/AuditAxioms.lean: standalone zeroMathlib Lean 4.36.0 formalization (importing only Init.Grind.Ring), compiled with lean
 -DwarningAsError=true, containing 44 audited public theorems, zero sorry, zero warnings, zero native_decide, and axioms strictly within [propext, Classical.choice,
 Quot.sound].
-• src/ast_zero_float_audit.py, src/exact_verify.py, tests/test_verification.py,
+14
+
+• src/ast_zero_float_audit.py, src/exact_verify.py, tests/test_verification.py,
 and data/exact_verification_report.json: AST zero-float audit (0 violations across all
 3 source/test files), all 6 exact rational/symbolic suites, and 7/7 passing pytest -W error
 checks.
 
-14
-
-7
+7
 
 Conclusion
 
@@ -2096,14 +2065,6 @@ def bareMixedW4 (α β : SU2 F) (a : Config (SU2 F)) : F :=
 derivMixed12W4 α β a 0 0 + derivMixed12W4 α β a 1 1 + derivMixed12W4 α β a 2 2
 def haarDeg5 (f : Quat F → F) : F := (1 / 24 : F) * sumList (bt24.map f)
 def chi012 : Fin 3 → Quat F → F -- χ_0(q)=1, χ_1(q)=2 q_0, χ_2(q)=4 q_0^2 - 1
-
-References
-[1] Bruce K. Driver, Franck Gabriel, Brian C. Hall, and Todd Kemp. The Makeenko–Migdal
-equation for Yang–Mills theory on compact surfaces. Communications in Mathematical
-Physics, 352(3):967–978, 2017.
-[2] Bruce K. Driver, Brian C. Hall, and Todd Kemp. Three proofs of the Makeenko–Migdal
-equation for Yang–Mills theory on the plane. Communications in Mathematical Physics,
-351(2):741–774, 2017.
 
 15
 
@@ -2189,6 +2150,13 @@ Sec. 6 (Witnesses W1, W3, W4)
 
 ⊆ {p,C,Q}
 
+References
+[1] Bruce K. Driver, Franck Gabriel, Brian C. Hall, and Todd Kemp. The Makeenko–Migdal
+equation for Yang–Mills theory on compact surfaces. Communications in Mathematical
+Physics, 352(3):967–978, 2017.
+[2] Bruce K. Driver, Brian C. Hall, and Todd Kemp. Three proofs of the Makeenko–Migdal
+equation for Yang–Mills theory on the plane. Communications in Mathematical Physics,
+351(2):741–774, 2017.
 [3] Lluis Eriksson. Machine-checked extended gauge invariance at an SU(2) crossing: Fouredge Wilson holonomy, Haar-preserving quotient coordinates, and reduction to the Ward
 chart (version 1). AIRR.SCIENCE Record ARR-2026-0JTZHGRV1C8G98TM, 2026. https:
 //airr.science/papers/ARR-2026-0JTZHGRV1C8G98TM/.
@@ -2196,16 +2164,16 @@ chart (version 1). AIRR.SCIENCE Record ARR-2026-0JTZHGRV1C8G98TM, 2026. https:
 transfer, singlet-triplet closure, iterated Ward hierarchy, and weak heat-kernel boundary.
 AIRR.SCIENCE Record ARR-2026-3B7MWNSJS18TYAA4, 2026. https://airr.science/
 papers/ARR-2026-3B7MWNSJS18TYAA4/.
-[5] Lluis Eriksson. Machine-checked finite-SU(2) trace-skein closure for Makeenko–Migdal
+16
+
+[5] Lluis Eriksson. Machine-checked finite-SU(2) trace-skein closure for Makeenko–Migdal
 crossing terms. AIRR.SCIENCE Record ARR-2026-7C7E7PRA1Y8MNAWK, 2026. https:
 //airr.science/papers/ARR-2026-7C7E7PRA1Y8MNAWK/.
 [6] Lluis Eriksson. Machine-checked Haar integration by parts on finite SU(2) edge spaces:
 One-parameter Pauli subgroups, exact polynomial Haar algebra, Casimir spectrum, and
 ordered two-generator transfer. AIRR.SCIENCE Record ARR-2026-2FKPJ10YES8A0TWE,
 2026. https://airr.science/papers/ARR-2026-2FKPJ10YES8A0TWE/.
-16
-
-[7] Lluis Eriksson. Machine-checked positive-area evolution of the infinite SU(2) class heat
+[7] Lluis Eriksson. Machine-checked positive-area evolution of the infinite SU(2) class heat
 kernel and Migdal face amplitudes. AIRR.SCIENCE Record ARR-2026-4H8JZ663XA9XCBMN,
 2026. https://airr.science/papers/ARR-2026-4H8JZ663XA9XCBMN/.
 [8] Lluis Eriksson. Self-contained Haar and differential descent at an SU(2) crossing: Gaugecompensated flows, the exact Cq –CDHK obstruction, and a four-edge Ward identity.
