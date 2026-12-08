@@ -1,0 +1,116 @@
+{
+  "record_id": "ARR-2026-0JTZHGRV1C8G98TM",
+  "version": "v2",
+  "suite1_quotient_and_W1": {
+    "status": "pass",
+    "W4": "463/650",
+    "W_split": "493/975",
+    "W_rev": "583/1950",
+    "skein_lhs": "986/975",
+    "skein_rhs": "986/975"
+  },
+  "suite2_suN_skein_obstruction_W2": {
+    "status": "pass",
+    "diagonal_family": {
+      "N=2": {
+        "tr_P": "-1",
+        "defect": "0"
+      },
+      "N=3": {
+        "tr_P": "-1/3",
+        "defect": "16/9"
+      },
+      "N=4": {
+        "tr_P": "0",
+        "defect": "2"
+      },
+      "N=5": {
+        "tr_P": "1/5",
+        "defect": "48/25"
+      },
+      "N=6": {
+        "tr_P": "1/3",
+        "defect": "16/9"
+      },
+      "N=8": {
+        "tr_P": "1/2",
+        "defect": "3/2"
+      },
+      "N=10": {
+        "tr_P": "3/5",
+        "defect": "32/25"
+      }
+    },
+    "su3_nondiag_trP": "11/15",
+    "su3_nondiag_trQ": "23/39",
+    "su3_nondiag_lhs": "158/195",
+    "su3_nondiag_rhs": "506/585",
+    "su3_nondiag_defect": "-32/585"
+  },
+  "suite3_cross_trichotomy_W3": {
+    "status": "pass",
+    "W_cross": "79/130",
+    "W_cross_vertex": "79/130",
+    "W_cross_odd": "658/8125",
+    "W_cross_odd_defect": "-8559/16250",
+    "W_cross_even": "404/845",
+    "W_cross_even_defect": "-219/1690"
+  },
+  "suite4_differential_lift_W4": {
+    "status": "pass",
+    "bare_mixed_W4": "-1117/2600",
+    "twisted_pushforward": "-1117/2600",
+    "ward_M12_W2": "-511/1560",
+    "off_slice_gap": "-199/1950",
+    "left_mixed_W4": "-3193/7800",
+    "single_edge_laplacian": "-1389/2600"
+  },
+  "suite5_haar_5design_and_pairings_W5": {
+    "status": "pass",
+    "bt24_exact_monomials_deg_le_5": 126,
+    "deg6_exact_I_H_q0_6": "5/64",
+    "deg6_bt24_q0_6": "3/32",
+    "deg6_boundary_gap": "1/64",
+    "int_W2_sq": "1/4",
+    "int_W2_Wsplit": "1/16",
+    "int_W2_Wrev": "-1/8",
+    "int_W2_M12": "0",
+    "int_Wrev_M12": "-3/32",
+    "int_Wsplit_M12": "-3/64",
+    "int_M12_sq": "3/64",
+    "int_Wrev_bareMixed": "0"
+  },
+  "suite6_character_convolution_W6": {
+    "status": "pass",
+    "full_4param_pairs_verified": 9,
+    "all_pairs_n_m_le_4_verified": 25,
+    "heat_kernel_ratios": {
+      "W4": "1",
+      "W_split": "1/4",
+      "W_rev": "-1/2"
+    },
+    "alternating_area_derivative": "0",
+    "peter_weyl_equal_spin_dimensions": {
+      "j=0": {
+        "dim_vertex_inv": 1,
+        "dim_ext_inv": 1
+      },
+      "j=1/2": {
+        "dim_vertex_inv": 2,
+        "dim_ext_inv": 1
+      },
+      "j=1": {
+        "dim_vertex_inv": 3,
+        "dim_ext_inv": 1
+      },
+      "j=3/2": {
+        "dim_vertex_inv": 4,
+        "dim_ext_inv": 1
+      },
+      "j=2": {
+        "dim_vertex_inv": 5,
+        "dim_ext_inv": 1
+      }
+    }
+  }
+}

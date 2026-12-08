@@ -1,0 +1,618 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm,left=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=2em
+\setlength{\hfuzz}{2pt}
+
+\definecolor{codebg}{RGB}{248,249,252}
+\definecolor{codeframe}{RGB}{210,218,230}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  literate={⋆}{{$\star$}}1 {⁻¹}{{$^{-1}$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1
+           {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+           {≠}{{$\ne$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {×}{{$\times$}}1 {α}{{$\alpha$}}1
+           {β}{{$\beta$}}1 {χ}{{$\chi$}}1 {σ}{{$\sigma$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+           {𝟏}{{$\mathbf{1}$}}1 {∈}{{$\in$}}1 {±}{{$\pm$}}1 {μ}{{$\mu$}}1 {Π}{{$\Pi$}}1
+           {∑}{{$\sum$}}1 {δ}{{$\delta$}}1 {ε}{{$\varepsilon$}}1 {λ}{{$\lambda$}}1
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Piext}{\Pi_{\mathrm{ext}}}
+\newcommand{\muH}{\mu_{\mathrm{H}}}
+
+\title{\textbf{Machine-Checked Extended Gauge Invariance at an \texorpdfstring{$\SU(2)$}{SU(2)} Crossing:\\
+General-Group Quotient Universality, Analytic Descent, Crossing-Word Trichotomy,\\
+Adjoint-Twist Pushforward, and Two-Petal Orbit Projection}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \href{mailto:editor@airr.science}{editor@airr.science}}
+
+\date{8 December 2026 \quad (Version 2 of \texttt{ARR-2026-0JTZHGRV1C8G98TM})}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We present a self-contained, formally verified upgrade (Version~2 of \texttt{ARR-2026-0JTZHGRV1C8G98TM}) of extended gauge invariance at a simple four-edge $\SU(2)$ crossing in two-dimensional lattice Yang--Mills theory, resolving every mathematical, analytic, and reproducibility gap of Version~1 while maintaining a transparent claim boundary relative to the full Makeenko--Migdal area equation.
+First, for an \emph{arbitrary} group $G$ on the four-edge configuration space $G^4$ (with explicit universal quantification and an explicit $0$-based Lean to $1$-based paper index dictionary), we formalize the commuting odd and even opposite-edge half-actions $O_x, E_y$, prove that $G_{\mathrm{ext}} = G \times G$ acts freely with diagonal composition $V_x = E_x \circ O_x$, establish an explicit global principal-bundle trivialization $\Psi : G^4 \xrightarrow{\sim} G^2 \times G^2$ with right-translation fiber equivariance, and prove an \emph{Analytic and Regularity Descent Theorem}: for any compact Lie group $G$, $f = \bar{f}\circ r$ preserves $C^0$, $C^k$, $C^\infty$, Borel measurability, $L^p(\muH^{\otimes 4}) \cong L^p(\muH^{\otimes 2})$ isometrically, polynomial representative functions, and Haar integrals $\int_{G^4} f\,d\muH^{\otimes 4} = \int_{G^2} \bar{f}\,d\muH^{\otimes 2}$, with an orthogonal orbit-averaging projector $\Piext$.
+Second, on concrete $\SU(2)$ realized via unit quaternions isomorphic to $2\times 2$ complex matrices, we establish a complete \emph{Four-Observable Crossing Trichotomy} under explicit strand-disjointness of exterior arcs $\alpha,\beta$: the single-trace self-crossing word $W_{\alpha,\beta}$, two-trace split observable $W^{\mathrm{split}}_{\alpha,\beta}$, and reversed-strand word $W^{\mathrm{rev}}_{\alpha,\beta}$ are all extended-gauge-invariant, reduce identically to the two-coordinate Ward basis on $r(a) = (a_2 a_4^{-1}, a_1 a_3^{-1})$, and satisfy the $\SU(2)$-specific trace-skein identity $W_{\alpha,\beta} + W^{\mathrm{rev}}_{\alpha,\beta} = 2 W^{\mathrm{split}}_{\alpha,\beta}$, which we prove fails in $\SU(N)$ for \emph{every} $N \ge 3$ with exact diagonal defect $16(N-2)/N^2 > 0$. In sharp contrast, the cross-paired two-petal observable $W^{\mathrm{cross}}_{\alpha,\beta}(a) = \tr_2(a_3^{-1}\beta a_2)\tr_2(a_4^{-1}\alpha a_1)$ is ordinary-vertex-gauge-invariant ($V_x$) yet breaks both $O_x$ and $E_y$, with exact orbit projection $\Piext(W^{\mathrm{cross}}_{\alpha,\beta}) = \frac{1}{4} W_{\alpha,\beta}$.
+Third, lifting left-invariant edge derivations $D_{j,k}$ across $r$, we prove infinitesimal extended-gauge annihilation $(\mathcal{O}_k = \mathcal{E}_k = 0)$, gauge-invariant descent of all single-edge Casimir Laplacians ($\sum_k D_{j,k}^2 W = -\frac{3}{4} W$), and an exact $\SO(3)$ \emph{Adjoint-Twist Pushforward Law}: $\sum_{k=1}^3 D_{1,k} D_{2,k} W_{\alpha,\beta}(a) = \frac{1}{4} W_{\alpha,\beta}(a) - W^{\mathrm{cross}}_{\alpha,\beta}(a) = \sum_{l,m} R(a_3 a_4^{-1})_{ml} (D^{(2)}_{2,m} D^{(2)}_{1,l} W^{(2)}_{\beta,\alpha})(r(a))$, which agrees with the Ward operator $M_{12} W^{(2)} = -\frac{1}{4} W - \frac{1}{2} W^{\mathrm{rev}}$ on the center slice $a_3 a_4^{-1} \in \{\pm I\}$ and satisfies $\Piext(\sum_k D_{1,k} D_{2,k} W_{\alpha,\beta}) = 0$ identically by two independent mechanisms ($\int_{\SU(2)} R(h)\,d\muH = 0$ and Weingarten cancellation).
+Fourth, via Peter--Weyl spin-locking ($j_1 = j_3$, $j_2 = j_4$) and an exact two-petal irreducible character orbit projection $\Piext[\chi_n(a_3^{-1}\beta a_2)\chi_m(a_4^{-1}\alpha a_1)] = \frac{\delta_{nm}}{n+1}\chi_n(\beta u\alpha v)$, we prove that the two-petal heat-kernel product collapses under extended-gauge averaging to the single-loop kernel $\Piext \rho_{t_1,t_2} = p_{t_1+t_2}(\beta u\alpha v)$, forcing $(\partial_{t_1}-\partial_{t_2})\mathbb{E}_{\rho_{t_1,t_2}}[F] = 0$ for every extended-gauge-invariant $F$.
+All 44 algebraic, quotient, skein, Lie-pushforward, 24-cell spherical 5-design Haar, character-convolution ($n,m \le 2$), and exact rational witness theorems are machine-checked in a standalone zero-Mathlib Lean~4.36.0 library (\texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float Python/SymPy suite (6 suites, 7/7 \texttt{pytest -W error}) in public MIT repository \url{https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction, Relationship to Programme Siblings, and Claim Boundary}
+\label{sec:intro}
+
+In rigorous proofs of the Makeenko--Migdal loop equation for two-dimensional Yang--Mills theory on the plane and compact surfaces~\cite{MakeenkoMigdal1979,Levy2017,DriverHallKemp2017,DriverGabrielHallKemp2017}, a central structural observation of Driver--Hall--Kemp~\cite[Definition~2.4]{DriverHallKemp2017} is that Wilson observables passing through a simple four-edge crossing possess a symmetry strictly stronger than ordinary vertex gauge invariance. If $a_1, a_2, a_3, a_4$ denote the four distinct outgoing holonomies incident at a simple crossing in cyclic order, an observable $f : G^4 \to \mathbb{C}$ is \emph{extended-gauge-invariant} if for \emph{every} configuration $a = (a_1,a_2,a_3,a_4) \in G^4$ and \emph{every} group element $x \in G$,
+\begin{equation}
+\label{eq:ext-gauge-def}
+f(a_1, a_2, a_3, a_4) = f(a_1 x, a_2, a_3 x, a_4) = f(a_1, a_2 x, a_3, a_4 x).
+\end{equation}
+Ordinary gauge invariance at the crossing vertex requires only the diagonal equality $f(a_1 x, a_2 x, a_3 x, a_4 x) = f(a_1, a_2, a_3, a_4)$, which leaves a $3\dim G$-dimensional quotient $G^4 / G \cong G^3$; extended gauge invariance~\eqref{eq:ext-gauge-def} acts by $G_{\mathrm{ext}} = G \times G$ and collapses the local crossing geometry to the $2\dim G$-dimensional quotient $G^2$ parameterized by opposite-edge relative holonomies $(u, v) = (a_2 a_4^{-1}, a_1 a_3^{-1})$.
+
+\paragraph{Why Version~2 is needed.}
+Version~1 of \texttt{ARR-2026-0JTZHGRV1C8G98TM}~\cite{ErikssonExtGaugeV1} gave a 6-page summary of basic $\SU(2)^4$ coordinate identities and a Mathlib-dependent Lean module, but suffered from six substantive shortcomings identified in post-publication audit: (i)~no public source repository, inline code, audit-module filename, or release hash was included in the manuscript; (ii)~companion papers in the author's $\SU(2)$ Makeenko--Migdal verification programme and the normalization constant $\kappa = 2$ were referenced without citation or self-contained definition; (iii)~the quantifier $\forall a \in G^4$ was omitted in~\eqref{eq:ext-gauge-def}, the strand-disjointness hypothesis on $\alpha, \beta$ was left unstated, and $0$-based Lean versus $1$-based paper indexing was unaudited; (iv)~all quotient theorems were hardcoded to $\SU(2)$ despite holding for any compact group $G$, while analytic/measurable/smooth descent and the Haar integral reduction $\int_{G^4} f\,d\muH^{\otimes 4} = \int_{G^2} \bar{f}\,d\muH^{\otimes 2}$ were omitted; (v)~only the single-trace self-crossing word $W_{\alpha,\beta}$ was treated, omitting the two-trace split observable $W^{\mathrm{split}}_{\alpha,\beta}$, reversed-strand word $W^{\mathrm{rev}}_{\alpha,\beta}$, cross-paired two-petal observable $W^{\mathrm{cross}}_{\alpha,\beta}$, and $\SU(2)$-specific skein structure; and (vi)~no differential-operator pushforward connecting edge generators $D_{j,k}$ on $\SU(2)^4$ to Ward operators on $\SU(2)^2$ was proved.
+
+\paragraph{Distinct scope within the AIRR.SCIENCE $\SU(2)$ programme.}
+This Version~2 is completely self-contained and cleanly complementary to its canonical AIRR.SCIENCE siblings:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \texttt{ARR-2026-2FKPJ10YES8A0TWE}~\cite{ErikssonHaarIBP} formalizes finite-dimensional Haar integration by parts, one-parameter Pauli subgroups, Casimir spectra on Chebyshev characters, and ordered two-generator transfer on $\SU(2)^E$.
+\item \texttt{ARR-2026-3B7MWNSJS18TYAA4}~\cite{ErikssonWard} formalizes the two-coordinate finite-edge crossing Ward identity, singlet--triplet Clebsch--Gordan diagonalization of $M_{12}$, iterated Ward powers, and the nested figure-eight heat-kernel benchmark confirming $\kappa = 2$.
+\item \texttt{ARR-2026-5V5K6T6DQT9J8SY6}~\cite{ErikssonDescent} analyzes gauge-compensated flows $T_{0,t}, T_{1,s}$ on $\SU(2)^4$, the discrepancy $C_q - C_{\mathrm{DHK}}$ between quotient-lifted and Driver--Hall--Kemp operators, and orthogonal collapse under symplectic Haar averaging.
+\item \texttt{ARR-2026-7C7E7PRA1Y8MNAWK}~\cite{ErikssonSkein} and \texttt{ARR-2026-4H8JZ663XA9XCBMN}~\cite{ErikssonHeatKernel} treat finite-$\SU(2)$ trace-skein closure and positive-area class heat-kernel evolution respectively.
+\end{itemize}
+By contrast, the present paper establishes the \emph{extended-gauge symmetry, quotient universality, observable-invariance classification, $\SO(3)$ adjoint-twist differential lift, and two-petal character/heat-kernel orbit projection} layer from first principles, with zero external Lean imports (standalone zero-Mathlib Lean~4.36.0) and an AST-audited zero-float Python/SymPy suite.
+
+\begin{table}[t]
+\centering
+\caption{Verification and claim boundary ledger for \texttt{ARR-2026-0JTZHGRV1C8G98TM} (v2). Each row specifies the exact mode of certification; open Makeenko--Migdal steps are explicitly separated.}
+\label{tab:claim-ledger}
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{2.3cm} X}
+\toprule
+\textbf{Mathematical Statement} & \textbf{Certification} & \textbf{Exact Scope / Reference} \\
+\midrule
+General-$G$ half-actions $O_x, E_y, V_x$, freeness, quotient $r$, section $s$, fibers, universal factorization, trivialization $\Psi$ & Lean~4.36.0 + SymPy & Thms~\ref{thm:general-group-actions}--\ref{thm:bundle-trivialization}; Lean Sec.~1 (15 audited thms); holds for any group $G$ \\
+Analytic/regularity descent ($C^k, L^p, \mathcal{O}$), Haar pushforward $\Psi_*\muH^{\otimes 4} = \muH^{\otimes 2}\!\otimes\!\muH^{\otimes 2}$, orthogonal $\Piext$ & Analytic proof + Lean/SymPy $S^3$ poly & Thm~\ref{thm:analytic-descent} (compact Lie $G$); exact $S^3$ polynomial Haar verified in Lean Sec.~4 \& SymPy Suite~5 \\
+Four-observable crossing trichotomy ($W, W^{\mathrm{split}}, W^{\mathrm{rev}}, W^{\mathrm{cross}}$) \& $\SU(2)$ skein $W + W^{\mathrm{rev}} = 2W^{\mathrm{split}}$ & Lean~4.36.0 + SymPy & Thms~\ref{thm:four-obs-reduction}--\ref{thm:cross-breaking}; Lean Sec.~2 \& W1, W3; exact quaternion-to-$\mathrm{Mat}_2(\mathbb{C})$ isomorphism \\
+All-$N\ge 3$ $\SU(N)$ trace-skein obstruction $\Delta_N = 16(N-2)/N^2 > 0$ (+ non-diag $\SU(3)$) & Lean~4.36.0 + SymPy & Thm~\ref{thm:suN-obstruction}; Lean \texttt{suN\_trace\_skein\_obstruction\_all\_N}; SymPy Suite~2 ($N=2\dots 10$) \\
+Pauli algebra, $\SO(3)$ adjoint-twist pushforward of $D_{j,k}$, zero-twist Laplacian, bare mixed $\sum D_{1,k}D_{2,k} W$ dual form, center-slice match & Lean~4.36.0 + SymPy & Thms~\ref{thm:adjoint-so3}--\ref{thm:left-outer}; Lean Sec.~3 \& W4; exact $\Piext(\sum D_{1,k}D_{2,k} W) = 0$ by two independent proofs \\
+24-cell spherical 5-design $S^3$ Haar exactness ($\deg \le 5$), deg-6 gap $1/64$, Weingarten $\Piext(W^{\mathrm{cross}}) = \frac{1}{4}W$ & Lean~4.36.0 + SymPy & Thms~\ref{thm:bt24-design}--\ref{thm:piext-annihilation}; Lean Sec.~4; SymPy Suite~5 (all 126 monomials $\deg \le 5$) \\
+Peter--Weyl spin-locking ($j_1=j_3, j_2=j_4$), two-petal character projection $\Piext[\chi_n\chi_m] = \frac{\delta_{nm}}{n+1}\chi_n$, heat-kernel collapse $\Piext\rho_{t_1,t_2} = p_{t_1+t_2}$ & Analytic all-$n,m$ + Lean ($n,m\le 2$) + SymPy ($n,m\le 4$) & Thms~\ref{thm:peter-weyl}--\ref{thm:heat-kernel-collapse}; Lean \texttt{haarDeg5\_character\_convolution\_012}; SymPy Suite~6 (25 pairs up to deg~8) \\
+\midrule
+Arbitrary embedded planar cellulation supplying 4 distinct local edges and disjoint arcs $\alpha,\beta$ & \textbf{Open (not claimed)} & Global topological/combinatorial input beyond local chart \\
+Four-face weak heat-density area identity with $\kappa = 2$ and continuum Makeenko--Migdal equation & \textbf{Open (not claimed)} & Analytic four-face area variation; see Remark~\ref{rem:kappa-and-open} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{General-Group Extended Gauge Symmetry, Principal Bundle, and Analytic Descent}
+\label{sec:general-group}
+
+Let $G$ be any group with identity $1$. A local four-edge crossing configuration is a quadruple $a = (a_1, a_2, a_3, a_4) \in G^4$, realized in Lean as a function $a : \mathrm{Fin}\,4 \to G$ via the explicit constructor $\texttt{mk4}(a_1, a_2, a_3, a_4)$ mapping Lean indices $\{0, 1, 2, 3\}$ bijectively onto paper indices $\{1, 2, 3, 4\}$ (Table~\ref{tab:index-map}).
+
+\begin{table}[ht]
+\centering
+\caption{Exact correspondence between paper $1$-based edge indices and Lean $0$-based \texttt{Fin 4} indices.}
+\label{tab:index-map}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Paper variable} & \textbf{Lean term} & \textbf{Half-action parity} & \textbf{Quotient coordinate in $r(a) = (u,v)$} \\
+\midrule
+$a_1$ & \texttt{a 0} & Odd action $O_x$ (indices $\{0,2\}$) & $v = a_1 a_3^{-1} = \texttt{(quotientR a).2}$ \\
+$a_2$ & \texttt{a 1} & Even action $E_y$ (indices $\{1,3\}$) & $u = a_2 a_4^{-1} = \texttt{(quotientR a).1}$ \\
+$a_3$ & \texttt{a 2} & Odd action $O_x$ (indices $\{0,2\}$) & Odd gauge fiber $g_o = a_3 = \texttt{(psiSplit a).2.2}$ \\
+$a_4$ & \texttt{a 3} & Even action $E_y$ (indices $\{1,3\}$) & Even gauge fiber $g_e = a_4 = \texttt{(psiSplit a).2.1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{definition}[Extended and ordinary vertex gauge actions on $G^4$]
+\label{def:actions}
+For $x, y \in G$ and $a = (a_1, a_2, a_3, a_4) \in G^4$, define
+\begin{equation}
+O_x(a) := (a_1 x, a_2, a_3 x, a_4), \qquad E_y(a) := (a_1, a_2 y, a_3, a_4 y), \qquad V_x(a) := (a_1 x, a_2 x, a_3 x, a_4 x).
+\end{equation}
+A map $f : G^4 \to Y$ into an arbitrary codomain $Y$ is \emph{extended-gauge-invariant} if
+\begin{equation}
+\forall a \in G^4,\;\forall x \in G,\quad f(O_x(a)) = f(a) \quad\text{and}\quad f(E_x(a)) = f(a),
+\end{equation}
+and \emph{ordinary-vertex-gauge-invariant} if $\forall a \in G^4,\;\forall x \in G,\; f(V_x(a)) = f(a)$.
+\end{definition}
+
+\begin{theorem}[Action algebra and freeness of $G_{\mathrm{ext}} = G \times G$]
+\label{thm:general-group-actions}
+For every group $G$, all $x, y \in G$, and all $a \in G^4$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item $O_1(a) = a$, $O_y(O_x(a)) = O_{xy}(a)$, $E_1(a) = a$, $E_y(E_x(a)) = E_{xy}(a)$.
+\item $O_x(E_y(a)) = E_y(O_x(a))$ and $V_x(a) = E_x(O_x(a))$. Consequently, every extended-gauge-invariant function $f : G^4 \to Y$ is ordinary-vertex-gauge-invariant.
+\item The right action $(a, (x, y)) \mapsto O_x(E_y(a))$ of $G_{\mathrm{ext}} = G \times G$ on $G^4$ is \emph{free}:
+\begin{equation}
+O_x(E_y(a)) = a \iff x = 1 \ \wedge\ y = 1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Properties (i) and (ii) follow coordinatewise from associativity and identity axioms of $G$; ordinary vertex invariance follows from $f(V_x a) = f(E_x(O_x a)) = f(O_x a) = f(a)$ using the universal quantifier over $a \in G^4$. For (iii), equating the first two coordinates of $O_x(E_y(a)) = (a_1 x, a_2 y, a_3 x, a_4 y)$ with $(a_1, a_2, a_3, a_4)$ and cancelling $a_1, a_2$ on the left yields $x = 1$ and $y = 1$.
+\end{proof}
+
+Define the quotient map $r : G^4 \to G^2$, canonical section $s : G^2 \to G^4$, canonical representative $c : G^4 \to G^4$, and global trivialization $\Psi : G^4 \to G^2 \times G^2$ by
+\begin{align}
+r(a) &:= (a_2 a_4^{-1},\; a_1 a_3^{-1}), \qquad s(u, v) := (v, u, 1, 1), \qquad c(a) := s(r(a)) = (a_1 a_3^{-1}, a_2 a_4^{-1}, 1, 1), \label{eq:quotient-section}\\
+\Psi(a) &:= \bigl((a_2 a_4^{-1}, a_1 a_3^{-1}),\; (a_4, a_3)\bigr), \qquad \Psi^{-1}\bigl((u,v), (g_e, g_o)\bigr) := (v g_o,\; u g_e,\; g_o,\; g_e). \label{eq:psi-split}
+\end{align}
+
+\begin{theorem}[Orbit-fiber characterization, universal factorization, and bundle trivialization]
+\label{thm:bundle-trivialization}
+For every group $G$, all $a, b \in G^4$, all $(u, v), (g_e, g_o) \in G^2$, and all $x, y \in G$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item $r$ is extended-gauge-invariant, $r \circ s = \id_{G^2}$, and $E_{a_4^{-1}}(O_{a_3^{-1}}(a)) = c(a)$.
+\item \emph{Exact fibers:} $r(a) = r(b)$ if and only if there exists a \emph{unique} pair $(x, y) \in G^2$ such that $b = O_x(E_y(a))$, given explicitly by $(x, y) = (a_3^{-1} b_3, a_4^{-1} b_4)$.
+\item \emph{Universal factorization:} A map $f : G^4 \to Y$ is extended-gauge-invariant if and only if there exists $\bar{f} : G^2 \to Y$ such that $f = \bar{f} \circ r$; whenever such $\bar{f}$ exists it is \emph{unique} and given by $\bar{f} = f \circ s$.
+\item \emph{Global principal-bundle trivialization:} $\Psi^{-1} \circ \Psi = \id_{G^4}$, $\Psi \circ \Psi^{-1} = \id_{G^2 \times G^2}$, $\mathrm{pr}_1 \circ \Psi = r$, and $\Psi$ is right-translation equivariant on the fiber factor:
+\begin{equation}
+\label{eq:psi-equiv}
+\Psi\bigl(O_x(E_y(a))\bigr) = \bigl(r(a),\; (a_4 y,\; a_3 x)\bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (i), $(a_1 x)(a_3 x)^{-1} = a_1 x x^{-1} a_3^{-1} = a_1 a_3^{-1}$ and similarly for $E_y$; $r(s(u,v)) = (u \cdot 1^{-1}, v \cdot 1^{-1}) = (u,v)$, while $E_{a_4^{-1}}(O_{a_3^{-1}}(a)) = (a_1 a_3^{-1}, a_2 a_4^{-1}, 1, 1) = c(a)$. For (ii), if $r(a)=r(b)$ then $a_1 a_3^{-1} b_3 = b_1$ and $a_2 a_4^{-1} b_4 = b_2$, so $x = a_3^{-1} b_3$ and $y = a_4^{-1} b_4$ satisfy $O_x(E_y(a)) = b$, and uniqueness follows from left cancellation in coordinates $a_3, a_4$. For (iii), if $f$ is extended-gauge-invariant then $f(a) = f(E_{a_4^{-1}}(O_{a_3^{-1}}(a))) = f(s(r(a))) = (f\circ s)(r(a))$; conversely $f = g\circ r$ inherits invariance from $r$, and evaluating at $s(p)$ forces $g(p) = g(r(s(p))) = f(s(p))$. Part (iv) is direct substitution using $v g_o g_o^{-1} = v$, $u g_e g_e^{-1} = u$, and (i).
+\end{proof}
+
+Because $\Psi$ and $\Psi^{-1}$ are algebraic group-multiplication maps, the set-theoretic factorization of Theorem~\ref{thm:bundle-trivialization} upgrades immediately to every topological, smooth, measurable, and $L^p$ category on any compact Lie group $G$ (resolving the analytic-descent omission of Version~1).
+
+\begin{theorem}[Analytic regularity descent, Haar integral pushforward, and orbit projector]
+\label{thm:analytic-descent}
+Let $G$ be a compact Lie group with normalized bi-invariant Haar probability measure $\muH$, and let $\muH^{\otimes k}$ denote the $k$-fold product Haar probability measure on $G^k$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{Haar-measure preservation:} Both half-actions $O_x, E_y$ preserve $\muH^{\otimes 4}$, the global trivialization $\Psi$ is a $C^\infty$-diffeomorphism satisfying $\Psi_*(\muH^{\otimes 4}) = \muH^{\otimes 2} \otimes \muH^{\otimes 2}$, and the quotient map satisfies $r_*(\muH^{\otimes 4}) = \muH^{\otimes 2}$.
+\item \emph{Regularity descent:} Let $\mathcal{F}$ denote any of $C^0$ (continuous), $C^k$ ($k \in \mathbb{N}\cup\{\infty\}$), Borel measurable, $L^p(\muH^{\otimes \bullet})$ ($1 \le p \le \infty$), or the algebra $\mathcal{O}(\bullet)$ of representative (matrix-coefficient) functions. A function $f : G^4 \to \mathbb{C}$ is extended-gauge-invariant and belongs to $\mathcal{F}(G^4)$ if and only if $\bar{f} := f \circ s$ belongs to $\mathcal{F}(G^2)$ and $f = \bar{f}\circ r$. For every $1 \le p \le \infty$, $f \mapsto \bar{f}$ is an isometric isomorphism $L^p_{\mathrm{ext}}(G^4, \muH^{\otimes 4}) \xrightarrow{\sim} L^p(G^2, \muH^{\otimes 2})$.
+\item \emph{Integral reduction:} For every extended-gauge-invariant $f \in L^1(G^4, \muH^{\otimes 4})$,
+\begin{equation}
+\label{eq:integral-reduction}
+\int_{G^4} f(a)\,d\muH^{\otimes 4}(a) = \int_{G^2} \bar{f}(u, v)\,d\muH^{\otimes 2}(u, v).
+\end{equation}
+\item \emph{Orthogonal orbit-averaging projector:} Define $\Piext : L^2(G^4, \muH^{\otimes 4}) \to L^2(G^4, \muH^{\otimes 4})$ by
+\begin{equation}
+\label{eq:piext-def}
+(\Piext f)(a) := \int_{G \times G} f\bigl(O_x(E_y(a))\bigr)\,d\muH(x)\,d\muH(y).
+\end{equation}
+Then $\Piext$ is the orthogonal projection ($\Piext^2 = \Piext = \Piext^*$) onto the closed subspace $L^2_{\mathrm{ext}}(G^4)$, factors as $\Piext f = \widetilde{f} \circ r$ with $\widetilde{f}(u,v) = \int_{G^2} f(v g_o, u g_e, g_o, g_e)\,d\muH(g_o)\,d\muH(g_e)$, and preserves integrals: $\int_{G^4} (\Piext f)\,d\muH^{\otimes 4} = \int_{G^4} f\,d\muH^{\otimes 4}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) On $G^4$, $O_x$ and $E_y$ are right translations by $(x,1,x,1)$ and $(1,y,1,y)$, hence preserve $\muH^{\otimes 4}$. For any bounded Borel $H : G^2 \times G^2 \to \mathbb{C}$, Tonelli--Fubini and right-invariance of $\muH$ under $u \mapsto u g_e^{-1}$ and $v \mapsto v g_o^{-1}$ at fixed $(g_e, g_o) = (a_4, a_3)$ give
+\begin{align*}
+\int_{G^4} H(\Psi(a))\,d\muH^{\otimes 4}(a)
+&= \int_{G^2}\!\left(\int_{G^2} H\bigl((a_2 a_4^{-1}, a_1 a_3^{-1}), (a_4, a_3)\bigr)\,d\muH(a_2)\,d\muH(a_1)\right)d\muH(a_4)\,d\muH(a_3)\\
+&= \int_{G^2}\!\int_{G^2} H\bigl((u, v), (g_e, g_o)\bigr)\,d\muH(u)\,d\muH(v)\,d\muH(g_e)\,d\muH(g_o),
+\end{align*}
+proving $\Psi_*(\muH^{\otimes 4}) = \muH^{\otimes 2}\otimes\muH^{\otimes 2}$; applying $\mathrm{pr}_1$ yields $r_*(\muH^{\otimes 4}) = \muH^{\otimes 2}$.
+(ii) Both $r$ and $s$ are smooth, Borel measurable, and polynomial in matrix entries; hence $f \in \mathcal{F}(G^4) \Rightarrow \bar{f} = f \circ s \in \mathcal{F}(G^2)$ and conversely $\bar{f} \in \mathcal{F}(G^2) \Rightarrow f = \bar{f}\circ r \in \mathcal{F}(G^4)$ for $\mathcal{F} \in \{C^0, C^k, C^\infty, \text{Borel}, \mathcal{O}\}$. For $L^p$, the change of variables $r_*(\muH^{\otimes 4}) = \muH^{\otimes 2}$ gives $\int_{G^4} |f|^p\,d\muH^{\otimes 4} = \int_{G^2} |\bar{f}|^p\,d\muH^{\otimes 2}$ (and $\mathrm{ess\,sup}_{G^4}|f| = \mathrm{ess\,sup}_{G^2}|\bar{f}|$ for $p=\infty$ since $r$ is a measure-preserving surjection with full-measure fibers).
+(iii) Immediate from $r_*(\muH^{\otimes 4}) = \muH^{\otimes 2}$ applied to $f = \bar{f}\circ r$.
+(iv) Right-invariance of $\muH \otimes \muH$ makes $\Piext f$ extended-gauge-invariant, and $\Piext f = f$ whenever $f \in L^2_{\mathrm{ext}}(G^4)$, giving $\Piext^2 = \Piext$. Self-adjointness follows from Fubini and invariance of $\muH$ under inversion $(x, y) \mapsto (x^{-1}, y^{-1})$:
+\begin{align*}
+\langle \Piext f, g \rangle &= \int_{G^2}\!\int_{G^4} f(O_x E_y a)\,\overline{g(a)}\,d\muH^{\otimes 4}(a)\,d\muH(x)\,d\muH(y) \\
+&= \int_{G^2}\!\int_{G^4} f(b)\,\overline{g(O_{x^{-1}} E_{y^{-1}} b)}\,d\muH^{\otimes 4}(b)\,d\muH(x)\,d\muH(y) = \langle f, \Piext g \rangle.
+\end{align*}
+Finally, by~\eqref{eq:psi-equiv}, substituting $g_o = a_3 x$, $g_e = a_4 y$ with fixed $(u, v) = r(a)$ yields $\Piext f = \widetilde{f}\circ r$, and taking $g \equiv 1$ in $\langle \Piext f, g \rangle = \langle f, \Piext g \rangle$ preserves the total integral.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bundle_and_trichotomy.pdf}
+\caption{Overview of the two-layer architecture established in Sections~\ref{sec:general-group}--\ref{sec:trichotomy}. Panel~A: general-group principal-bundle trivialization $\Psi : G^4 \xrightarrow{\sim} G^2 \times G^2$, canonical section $s$, and analytic/Haar descent. Panel~B: four-observable crossing invariance trichotomy on $\SU(2)^4$, orbit projection $\Piext$ collapsing the two-petal word $W^{\mathrm{cross}}$ and heat kernel $\rho_{t_1,t_2}$, and the explicit boundary separating certified results from open Makeenko--Migdal inputs.}
+\label{fig:bundle-trichotomy}
+\end{figure}
+
+\section{Concrete \texorpdfstring{$\SU(2)$}{SU(2)} Realization, Four-Observable Trichotomy, and All-\texorpdfstring{$N \ge 3$}{N >= 3} Skein Obstruction}
+\label{sec:trichotomy}
+
+We now specialize to $G = \SU(2)$, represented algebraically over any characteristic-$0$ field $F$ (covering $\mathbb{Q}$, $\mathbb{R}$, and $\mathbb{C}$ simultaneously in Lean) by quaternions $q = (q_0, q_1, q_2, q_3) \in F^4$ corresponding to $2\times 2$ complex matrices via
+\begin{equation}
+\label{eq:quat-mat2}
+g(q) := q_0 I_2 + i(q_1 \sigma_1 + q_2 \sigma_2 + q_3 \sigma_3) = \begin{pmatrix} q_0 + i q_3 & q_2 + i q_1 \\ -q_2 + i q_1 & q_0 - i q_3 \end{pmatrix}.
+\end{equation}
+Multiplication $g(p)g(q) = g(p\cdot q)$ satisfies $(p\cdot q)_0 = p_0 q_0 - \vec{p}\cdot\vec{q}$ and $\overrightarrow{p\cdot q} = p_0\vec{q} + q_0\vec{p} - \vec{p}\times\vec{q}$, with conjugate $q^* = (q_0, -\vec{q})$ matching Hermitian adjoint $g(q^*) = g(q)^\dagger$, normalized trace $\tr_2(g(q)) := \frac{1}{2}\Tr(g(q)) = q_0$, and $\det(g(q)) = \|q\|^2 := q_0^2 + q_1^2 + q_2^2 + q_3^2$. Thus $\SU(2) = \{q \in \mathbb{R}^4 : \|q\|^2 = 1\} \cong S^3$ with $q^{-1} = q^*$, and every $p, q \in \SU(2)$ obeys the $\SU(2)$ Cayley--Hamilton law $q + q^{-1} = 2\,\tr_2(q)\,I_2$ and trace-skein identity
+\begin{equation}
+\label{eq:su2-skein-basic}
+\tr_2(p q) + \tr_2(p q^{-1}) = 2\,\tr_2(p)\,\tr_2(q).
+\end{equation}
+Lean verifies the full homomorphism \texttt{quat\_toMat2\_hom}, trace cyclicity \texttt{quat\_ring\_and\_trace\_cyclicity}, and~\eqref{eq:su2-skein-basic} (\texttt{su2\_cayley\_hamilton\_and\_skein}) with zero external dependencies.
+
+\paragraph{Strand-disjointness assumption.}
+At a simple crossing of a planar loop, let $\alpha, \beta \in \SU(2)$ represent the parallel transports along the two exterior loop arcs connecting the outer endpoints of the four outgoing edges $(a_1, a_2, a_3, a_4)$. Treating $\alpha, \beta$ as parameters independent of $a = (a_1, a_2, a_3, a_4)$ explicitly assumes that the exterior arcs do not re-traverse any of the four local edges $a_1, a_2, a_3, a_4$ (this is the local simple-crossing hypothesis; embedding an arbitrary planar cellulation to supply four distinct local edges remains an open combinatorial boundary in Table~\ref{tab:claim-ledger}).
+
+\begin{definition}[Four-edge crossing observables and two-coordinate Ward basis]
+\label{def:four-observables}
+For fixed exterior arc holonomies $\alpha, \beta \in \SU(2)$ and local configuration $a = (a_1, a_2, a_3, a_4) \in \SU(2)^4$, define the four local crossing observables:
+\begin{align}
+W_{\alpha,\beta}(a) &:= \tr_2\!\bigl(a_3^{-1}\beta a_2 a_4^{-1}\alpha a_1\bigr) &&\text{(single-trace self-crossing word)}, \label{eq:W4}\\
+W^{\mathrm{split}}_{\alpha,\beta}(a) &:= \tr_2\!\bigl(\beta a_2 a_4^{-1}\bigr)\,\tr_2\!\bigl(\alpha a_1 a_3^{-1}\bigr) &&\text{(two-trace split observable)}, \label{eq:Wsplit}\\
+W^{\mathrm{rev}}_{\alpha,\beta}(a) &:= \tr_2\!\bigl(\beta a_2 a_4^{-1}(\alpha a_1 a_3^{-1})^{-1}\bigr) &&\text{(reversed-strand single-trace word)}, \label{eq:Wrev}\\
+W^{\mathrm{cross}}_{\alpha,\beta}(a) &:= \tr_2\!\bigl(a_3^{-1}\beta a_2\bigr)\,\tr_2\!\bigl(a_4^{-1}\alpha a_1\bigr) &&\text{(cross-paired two-petal observable)}. \label{eq:Wcross}
+\end{align}
+On the two-coordinate Ward chart $U = (u, v) \in \SU(2)^2$ (matching \texttt{ARR-2026-3B7MWNSJS18TYAA4}~\cite{ErikssonWard}), define
+\begin{equation}
+W^{(2)}_{A,B}(u,v) := \tr_2(A u B v), \quad W^{(2),\mathrm{split}}_{A,B}(u,v) := \tr_2(A u)\,\tr_2(B v), \quad W^{(2),\mathrm{rev}}_{A,B}(u,v) := \tr_2\!\bigl(A u (B v)^{-1}\bigr).
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Complete reduction and $\SU(2)$ four-edge trace-skein closure]
+\label{thm:four-obs-reduction}
+For all $\alpha, \beta \in \SU(2)$ and all $a \in \SU(2)^4$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item All three observables $W_{\alpha,\beta}$, $W^{\mathrm{split}}_{\alpha,\beta}$, and $W^{\mathrm{rev}}_{\alpha,\beta}$ are extended-gauge-invariant and reduce identically via $r(a) = (a_2 a_4^{-1}, a_1 a_3^{-1})$ to the two-coordinate Ward basis with strand parameter swap $(\alpha, \beta) \mapsto (\beta, \alpha)$:
+\begin{equation}
+W_{\alpha,\beta}(a) = W^{(2)}_{\beta,\alpha}(r(a)), \qquad W^{\mathrm{split}}_{\alpha,\beta}(a) = W^{(2),\mathrm{split}}_{\beta,\alpha}(r(a)), \qquad W^{\mathrm{rev}}_{\alpha,\beta}(a) = W^{(2),\mathrm{rev}}_{\beta,\alpha}(r(a)).
+\end{equation}
+\item They satisfy the exact $\SU(2)$ four-edge trace-skein identity
+\begin{equation}
+\label{eq:four-edge-skein}
+W_{\alpha,\beta}(a) + W^{\mathrm{rev}}_{\alpha,\beta}(a) = 2\,W^{\mathrm{split}}_{\alpha,\beta}(a).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $W_{\alpha,\beta}$, moving the leading factor $a_3^{-1}$ to the back by cyclicity of $\tr_2$ gives $\tr_2(\beta a_2 a_4^{-1} \alpha a_1 a_3^{-1}) = W^{(2)}_{\beta,\alpha}(r(a))$; the identities for $W^{\mathrm{split}}_{\alpha,\beta}$ and $W^{\mathrm{rev}}_{\alpha,\beta}$ are immediate from $r(a) = (a_2 a_4^{-1}, a_1 a_3^{-1})$. Extended gauge invariance of all three follows from Theorem~\ref{thm:bundle-trivialization}(iii) (explicitly, $O_x$ acts on $W_{\alpha,\beta}$ by conjugation $x^{-1}(\cdots)x$ inside $\tr_2$, while $E_y$ cancels $y y^{-1}$ adjacently between $a_2$ and $a_4^{-1}$). Substituting $p = \beta u$ and $q = \alpha v$ into~\eqref{eq:su2-skein-basic} yields~\eqref{eq:four-edge-skein}.
+\end{proof}
+
+Whereas Theorems~\ref{thm:general-group-actions}--\ref{thm:analytic-descent} hold for arbitrary compact Lie groups $G$, the trace-skein closure~\eqref{eq:four-edge-skein} is \emph{strictly specific to $\SU(2)$}:
+
+\begin{theorem}[All-$N \ge 3$ $\SU(N)$ trace-skein obstruction]
+\label{thm:suN-obstruction}
+For every integer $N \ge 2$, let $\tr_N(M) := \frac{1}{N}\Tr(M)$ and consider the diagonal orthogonal matrix $P = Q = \mathrm{diag}(-1, -1, 1, \dots, 1) \in \SO(N) \subset \SU(N)$ (realized as a four-edge configuration $a = (P, P, I_N, I_N)$ with $\alpha = \beta = I_N$). Then $\tr_N(PQ) = \tr_N(PQ^{-1}) = 1$ and $\tr_N(P) = \tr_N(Q) = (N - 4)/N$, so the trace-skein defect is
+\begin{equation}
+\label{eq:suN-defect}
+\Delta_N := \bigl(W^{(N)} + W^{(N),\mathrm{rev}} - 2 W^{(N),\mathrm{split}}\bigr)(a) = 2 - 2\left(\frac{N-4}{N}\right)^{\!2} = \frac{16(N - 2)}{N^2}.
+\end{equation}
+In particular, $\Delta_2 = 0$, whereas $\Delta_N > 0$ for \emph{every} $N \ge 3$ (attaining its maximum $\Delta_4 = 2$ at $N = 4$, with $\Delta_3 = \frac{16}{9}$, $\Delta_5 = \frac{48}{25}$, $\Delta_6 = \frac{16}{9}$).
+\end{theorem}
+\begin{proof}
+Since $P$ has exactly two $-1$ entries and $N-2$ entries equal to $+1$, $\det P = (-1)^2 = +1$, $P^\dagger P = I_N$, $P^2 = P P^{-1} = I_N$, and $\Tr(P) = N - 4$. Direct algebra yields $2 - 2(N-4)^2/N^2 = 2(N^2 - N^2 + 8N - 16)/N^2 = 16(N-2)/N^2$, which vanishes if and only if $N = 2$.
+\end{proof}
+
+\begin{theorem}[Strict extended-gauge breaking of the cross-paired two-petal observable]
+\label{thm:cross-breaking}
+For all $\alpha, \beta \in \SU(2)$, the cross-paired observable $W^{\mathrm{cross}}_{\alpha,\beta}(a) = \tr_2(a_3^{-1}\beta a_2)\tr_2(a_4^{-1}\alpha a_1)$ is \emph{ordinary-vertex-gauge-invariant} ($W^{\mathrm{cross}}_{\alpha,\beta}(V_x a) = W^{\mathrm{cross}}_{\alpha,\beta}(a)$ for all $a \in \SU(2)^4, x \in \SU(2)$), yet \emph{strictly breaks extended gauge invariance} under both $O_x$ and $E_y$. On the rational Pythagorean witness configuration $a^{\star}$ of Section~\ref{sec:witnesses},
+\begin{equation}
+W^{\mathrm{cross}}_{\alpha^\star,\beta^\star}(a^\star) = W^{\mathrm{cross}}_{\alpha^\star,\beta^\star}(V_{x^\star} a^\star) = \frac{79}{130}, \quad
+W^{\mathrm{cross}}_{\alpha^\star,\beta^\star}(O_{x^\star} a^\star) = \frac{658}{8125}, \quad
+W^{\mathrm{cross}}_{\alpha^\star,\beta^\star}(E_{y^\star} a^\star) = \frac{404}{845},
+\end{equation}
+with nonzero exact rational defects $-\frac{8559}{16250}$ (odd) and $-\frac{219}{1690}$ (even).
+\end{theorem}
+\begin{proof}
+Under $V_x$, $(a_3 x)^{-1}\beta(a_2 x) = x^{-1}(a_3^{-1}\beta a_2)x$ and $(a_4 x)^{-1}\alpha(a_1 x) = x^{-1}(a_4^{-1}\alpha a_1)x$, so conjugation invariance of $\tr_2$ leaves both factors unchanged. Under $O_x(E_y(a))$, the factors become $\tr_2(a_3^{-1}\beta a_2 z)\,\tr_2(z^{-1} a_4^{-1}\alpha a_1)$ with $z = y x^{-1}$, which varies nontrivially with $z$; the explicit rational evaluations on $a^\star$ are certified in Lean (\texttt{witness\_W3\_cross\_breaks\_extended}) and SymPy (Suite~3).
+\end{proof}
+
+\section{Differential-Operator Lift, \texorpdfstring{$\SO(3)$}{SO(3)} Adjoint-Twist Pushforward, and Fierz Closure}
+\label{sec:differential}
+
+Fix the normalized anti-Hermitian basis $X_k := \frac{i}{2}\sigma_k \in \su(2)$ ($k \in \{1, 2, 3\}$), corresponding in quaternion coordinates~\eqref{eq:quat-mat2} to $X_1 = (0, \frac{1}{2}, 0, 0)$, $X_2 = (0, 0, \frac{1}{2}, 0)$, $X_3 = (0, 0, 0, \frac{1}{2})$. Direct computation (Lean \texttt{pauli\_lie\_orthogonality\_and\_casimir} and \texttt{su2\_fierz\_identity}) verifies:
+\begin{align}
+\label{eq:pauli-fierz}
+[X_a, X_b] = -\varepsilon_{abc} X_c, \qquad \tr_2(X_a X_b) = -\frac{1}{4}\delta_{ab}, \qquad \sum_{k=1}^3 X_k^2 = -\frac{3}{4}I_2, \nonumber\\
+\sum_{k=1}^3 \tr_2(A X_k B X_k) = -\tr_2(A)\tr_2(B) + \frac{1}{4}\tr_2(AB).
+\end{align}
+For $j \in \{1, 2, 3, 4\}$ and $k \in \{1, 2, 3\}$, let $D_{j,k}$ denote the left-invariant vector field on $\SU(2)^4$ generated by right multiplication on edge $j$: $(D_{j,k} f)(a) := \left.\frac{d}{dt}\right|_{t=0} f(a_1, \dots, a_j e^{t X_k}, \dots, a_4)$, and let $L_{j,k}$ denote the right-invariant vector field generated by left multiplication $a_j \mapsto e^{t X_k} a_j$. Similarly, let $D^{(2)}_{1,l}, D^{(2)}_{2,m}$ act by right multiplication on $(u, v) \in \SU(2)^2$.
+
+\begin{theorem}[$\SO(3)$ adjoint representation and kernel]
+\label{thm:adjoint-so3}
+For every $g = (q_0, q_1, q_2, q_3) \in \SU(2)$, the adjoint action $g X_k g^{-1} = \sum_{l=1}^3 R(g)_{lk} X_l$ is given explicitly by
+\begin{equation}
+\label{eq:adMat}
+R(g) = \begin{pmatrix}
+q_0^2 + q_1^2 - q_2^2 - q_3^2 & 2(q_1 q_2 + q_0 q_3) & 2(q_1 q_3 - q_0 q_2) \\
+2(q_1 q_2 - q_0 q_3) & q_0^2 - q_1^2 + q_2^2 - q_3^2 & 2(q_2 q_3 + q_0 q_1) \\
+2(q_1 q_3 + q_0 q_2) & 2(q_2 q_3 - q_0 q_1) & q_0^2 - q_1^2 - q_2^2 + q_3^2
+\end{pmatrix}.
+\end{equation}
+The map $R : \SU(2) \to \SO(3)$ satisfies $R(g)^T R(g) = I_3$, $\det R(g) = 1$, $R(g h) = R(g) R(h)$, and $\ker R = \{+I_2, -I_2\}$.
+\end{theorem}
+\begin{proof}
+Matrix/quaternion expansion confirms $g X_k g^{-1} = \sum_l R(g)_{lk} X_l$, orthogonality, and multiplicativity (Lean \texttt{adjoint\_SO3\_action\_and\_orthogonality}). If $R(g) = I_3$, then adding pairs of diagonal entries with $\|q\|^2 = 1$ yields $q_1^2 = q_2^2 = q_3^2 = 0$, hence $q_1 = q_2 = q_3 = 0$ and $q_0^2 = 1$, i.e., $g = \pm I_2$ (Lean \texttt{adjoint\_SO3\_kernel\_is\_center}).
+\end{proof}
+
+\begin{theorem}[Infinitesimal extended-gauge kernel and exact $\SO(3)$ pushforward across $r$]
+\label{thm:diff-pushforward}
+Define the half-action generators $\mathcal{O}_k := D_{1,k} + D_{3,k}$ and $\mathcal{E}_k := D_{2,k} + D_{4,k}$ on $\SU(2)^4$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{Lie-algebra characterization:} Since $\SU(2) \cong S^3$ is connected, a $C^1$ function $f : \SU(2)^4 \to \mathbb{C}$ is extended-gauge-invariant if and only if $\mathcal{O}_k f = 0$ and $\mathcal{E}_k f = 0$ for all $k \in \{1, 2, 3\}$ (equivalently $D_{1,k} f = -D_{3,k} f$ and $D_{2,k} f = -D_{4,k} f$).
+\item \emph{First-order adjoint-twist pushforward:} For every $\bar{f} \in C^1(\SU(2)^2)$ and $f = \bar{f} \circ r$,
+\begin{align}
+(D_{2,k} f)(a) &= -(D_{4,k} f)(a) = \sum_{l=1}^3 R(a_4)_{lk}\,(D^{(2)}_{1,l}\bar{f})(r(a)), \label{eq:push-D2}\\
+(D_{1,k} f)(a) &= -(D_{3,k} f)(a) = \sum_{l=1}^3 R(a_3)_{lk}\,(D^{(2)}_{2,l}\bar{f})(r(a)). \label{eq:push-D1}
+\end{align}
+\item \emph{Zero-twist single-edge Casimir Laplacians:} For every $\bar{f} \in C^2(\SU(2)^2)$, orthogonality $R(g)^T R(g) = I_3$ cancels the gauge rotation in every single-edge Laplacian:
+\begin{equation}
+\sum_{k=1}^3 D_{2,k}^2(\bar{f}\circ r) = \sum_{k=1}^3 D_{4,k}^2(\bar{f}\circ r) = (\Delta_u \bar{f})\circ r, \qquad
+\sum_{k=1}^3 D_{1,k}^2(\bar{f}\circ r) = \sum_{k=1}^3 D_{3,k}^2(\bar{f}\circ r) = (\Delta_v \bar{f})\circ r.
+\end{equation}
+On $W_{\alpha,\beta}$, every single-edge Laplacian evaluates identically to $-\frac{3}{4} W_{\alpha,\beta}(a)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Along any one-parameter curve $t \mapsto O_{\exp(t X_k)}(a)$, $\frac{d}{dt} f(O_{\exp(t X_k)} a) = (\mathcal{O}_k f)(O_{\exp(t X_k)} a)$; connectedness of $\SU(2)$ implies that $\mathcal{O}_k f \equiv 0$ ($\forall k$) is equivalent to $O_x$-invariance ($\forall x$), and identically for $\mathcal{E}_k$ and $E_y$.
+(ii) For $f = \bar{f}\circ r$, differentiating $u(t) = a_2 e^{t X_k} a_4^{-1} = (a_2 a_4^{-1})\cdot(a_4 e^{t X_k} a_4^{-1}) = u \exp(t\, \Ad(a_4) X_k)$ at $t = 0$ yields~\eqref{eq:push-D2}, and differentiating $v(t) = a_1 e^{t X_k} a_3^{-1} = v \exp(t\,\Ad(a_3) X_k)$ yields~\eqref{eq:push-D1}.
+(iii) Applying~\eqref{eq:push-D2} twice at fixed $a_4$ gives $\sum_k D_{2,k}^2 f = \sum_{k,l,m} R(a_4)_{lk} R(a_4)_{mk} (D^{(2)}_{1,l} D^{(2)}_{1,m} \bar{f})\circ r = \sum_l ((D^{(2)}_{1,l})^2 \bar{f})\circ r = (\Delta_u \bar{f})\circ r$. For $W_{\alpha,\beta}$, $\sum_k X_k^2 = -\frac{3}{4} I_2$ gives $-\frac{3}{4} W_{\alpha,\beta}$ (Lean \texttt{right\_generator\_adjoint\_pushforward}, \texttt{single\_edge\_laplacian\_gauge\_invariant}).
+\end{proof}
+
+In contrast to the single-edge Laplacians, the \emph{mixed} cross-edge operator $\sum_{k=1}^3 D_{1,k} D_{2,k}$ mixes the two independent gauge coordinates $a_3$ and $a_4$, creating a gauge-dependent $\SO(3)$ twist controlled by $h := a_3 a_4^{-1}$:
+
+\begin{theorem}[Dual representation of the bare mixed edge operator and center-slice dichotomy]
+\label{thm:mixed-bare-dual}
+Let $M_{12} := \sum_{k=1}^3 D^{(2)}_{2,k} D^{(2)}_{1,k}$ be the two-coordinate crossing Ward operator on $\SU(2)^2$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item For every $\bar{f} \in C^2(\SU(2)^2)$ and $f = \bar{f}\circ r$,
+\begin{equation}
+\label{eq:mixed-general-twist}
+\sum_{k=1}^3 (D_{1,k} D_{2,k} f)(a) = \sum_{l,m=1}^3 R(a_3 a_4^{-1})_{ml}\,\bigl(D^{(2)}_{2,m} D^{(2)}_{1,l}\bar{f}\bigr)(r(a)).
+\end{equation}
+\item On the four-edge Wilson word $W_{\alpha,\beta}$, the bare mixed operator admits the exact dual identity
+\begin{equation}
+\label{eq:mixed-W4-dual}
+\sum_{k=1}^3 D_{1,k} D_{2,k} W_{\alpha,\beta}(a)
+= \frac{1}{4} W_{\alpha,\beta}(a) - W^{\mathrm{cross}}_{\alpha,\beta}(a)
+= \sum_{l,m=1}^3 R(a_3 a_4^{-1})_{ml}\,\bigl(D^{(2)}_{2,m} D^{(2)}_{1,l} W^{(2)}_{\beta,\alpha}\bigr)(r(a)).
+\end{equation}
+\item On the two-coordinate Ward chart, Fierz contraction~\eqref{eq:pauli-fierz} and the $\SU(2)$ trace-skein law~\eqref{eq:four-edge-skein} yield the exact single-trace Ward closure (matching~\cite{ErikssonWard}):
+\begin{equation}
+\label{eq:ward-M12-closure}
+\bigl(M_{12} W^{(2)}_{\beta,\alpha}\bigr)(r(a)) = \frac{1}{4} W_{\alpha,\beta}(a) - W^{\mathrm{split}}_{\alpha,\beta}(a) = -\frac{1}{4} W_{\alpha,\beta}(a) - \frac{1}{2} W^{\mathrm{rev}}_{\alpha,\beta}(a).
+\end{equation}
+Consequently, whenever $a_3 a_4^{-1} \in \{\pm I_2\}$ (in particular on the canonical section $s(u,v) = (v, u, 1, 1)$), $R(a_3 a_4^{-1}) = I_3$ and $\sum_k D_{1,k} D_{2,k} W_{\alpha,\beta}(a) = (M_{12} W^{(2)}_{\beta,\alpha})(r(a))$, whereas off the center slice the two operators differ generically (e.g., exact gap $-\frac{199}{1950} \ne 0$ on Witness~W4 in Section~\ref{sec:witnesses}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Combining~\eqref{eq:push-D2} and~\eqref{eq:push-D1} (noting $D_{1,k}$ acts only on $a_1$ and commutes with $R(a_4)$) yields $\sum_k R(a_3)_{mk} R(a_4)_{lk} = (R(a_3) R(a_4)^T)_{ml} = R(a_3 a_4^{-1})_{ml}$, proving~\eqref{eq:mixed-general-twist}. On $W_{\alpha,\beta}(a) = \tr_2(a_3^{-1}\beta a_2 a_4^{-1}\alpha a_1)$, $D_{1,k} D_{2,k}$ inserts $X_k$ immediately to the right of $a_2$ and $a_1$, producing $\sum_k \tr_2((a_3^{-1}\beta a_2) X_k (a_4^{-1}\alpha a_1) X_k) = \frac{1}{4} W_{\alpha,\beta} - W^{\mathrm{cross}}_{\alpha,\beta}$ by~\eqref{eq:pauli-fierz}, establishing~\eqref{eq:mixed-W4-dual}. Similarly, $M_{12} W^{(2)}_{\beta,\alpha}(u,v) = \sum_k \tr_2((\beta u) X_k (\alpha v) X_k) = \frac{1}{4} W - W^{\mathrm{split}} = -\frac{1}{4} W - \frac{1}{2} W^{\mathrm{rev}}$. The center-slice equality follows from Theorem~\ref{thm:adjoint-so3}. All identities are machine-checked in Lean (\texttt{mixed\_bare\_operator\_fierz\_and\_adjoint\_twist}, \texttt{mixed\_diagonal\_slice\_and\_left\_generator\_descent}).
+\end{proof}
+
+\begin{proposition}[Twist-free outer-vertex left-multiplication generators]
+\label{thm:left-outer}
+Unlike the crossing-vertex right-multiplication generators $D_{1,k}, D_{2,k}$, the outer-vertex left-multiplication actions $a_1 \mapsto e^{t X_k} a_1$ and $a_2 \mapsto e^{t X_k} a_2$ commute identically with both $O_x$ and $E_y$ and descend without adjoint twist: $L_{2,k}(\bar{f}\circ r) = (L^{(2)}_{1,k}\bar{f})\circ r$ and $L_{1,k}(\bar{f}\circ r) = (L^{(2)}_{2,k}\bar{f})\circ r$. On $W_{\alpha,\beta}$, they close into the swapped-strand extended-invariant split observable:
+\begin{equation}
+\sum_{k=1}^3 L_{1,k} L_{2,k} W_{\alpha,\beta}(a) = \frac{1}{4} W_{\alpha,\beta}(a) - \tr_2(v \beta)\,\tr_2(u \alpha).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since $r(e^{t X_k} a_1, e^{s X_l} a_2, a_3, a_4) = (e^{s X_l} u, e^{t X_k} v)$, left multiplication intertwines with $r$ with no dependence on $a_3, a_4$. Inserting $X_k$ between $\beta, u$ and between $\alpha, v$ gives $\sum_k \tr_2((v\beta) X_k (u\alpha) X_k) = \frac{1}{4} W_{\alpha,\beta} - \tr_2(v\beta)\tr_2(u\alpha)$ by~\eqref{eq:pauli-fierz} (certified in the third clause of \texttt{mixed\_diagonal\_slice\_and\_left\_generator\_descent}).
+\end{proof}
+
+\section{24-Cell Spherical 5-Design Haar Functional, Orbit Annihilation, and Two-Petal Heat-Kernel Collapse}
+\label{sec:haar-orbit}
+
+Every polynomial in the quaternion coordinates $q = (q_0, q_1, q_2, q_3) \in S^3 \cong \SU(2)$ has an exact rational $S^3$ Haar integral given by the Beta-function moment formula: $I_{\mathrm{H}}(q_0^{e_0} q_1^{e_1} q_2^{e_2} q_3^{e_3}) = 0$ whenever any $e_i$ is odd, and for even exponents $(2a, 2b, 2c, 2d)$ with $s = a+b+c+d$,
+\begin{equation}
+\label{eq:s3-beta}
+I_{\mathrm{H}}\bigl(q_0^{2a} q_1^{2b} q_2^{2c} q_3^{2d}\bigr) = \frac{(2a-1)!!\,(2b-1)!!\,(2c-1)!!\,(2d-1)!!}{2^s (s+1)!}.
+\end{equation}
+For machine-checking degree-$\le 5$ Haar identities directly on arbitrary functions $f : \mathrm{Quat}\,F \to F$ in zero-Mathlib Lean without an auxiliary polynomial AST, we exploit the geometry of the 24-cell:
+
+\begin{theorem}[Binary tetrahedral 24-cell spherical 5-design and degree-6 sharpness]
+\label{thm:bt24-design}
+Let $2T \subset \SU(2)$ be the 24-element binary tetrahedral subgroup consisting of the 8 axis unit quaternions $(\pm 1, 0, 0, 0)$ (and permutations) together with the 16 half-integer unit quaternions $(\pm \frac{1}{2}, \pm \frac{1}{2}, \pm \frac{1}{2}, \pm \frac{1}{2})$, and define the linear functional
+\begin{equation}
+I_{\mathrm{H}}^{\le 5}(f) := \frac{1}{24} \sum_{q \in 2T} f(q).
+\end{equation}
+Then $I_{\mathrm{H}}^{\le 5}(P) = \int_{\SU(2)} P(q)\,d\muH(q)$ \emph{identically} for every polynomial $P(q_0, q_1, q_2, q_3)$ of total degree $\le 5$ (all $\binom{4+5}{5} = 126$ monomials). The degree-5 bound is sharp: at degree 6,
+\begin{equation}
+I_{\mathrm{H}}^{\le 5}(q_0^6) = \frac{3}{32} = \frac{6}{64}, \qquad I_{\mathrm{H}}(q_0^6) = \frac{5}{64}, \qquad I_{\mathrm{H}}^{\le 5}(q_0^6) - I_{\mathrm{H}}(q_0^6) = +\frac{1}{64} \ne 0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Sign-flip and coordinate-permutation symmetries of $2T$ annihilate every monomial with an odd exponent and make all coordinate permutations equal. On the remaining even monomials of degree $\le 4$: $I_{\mathrm{H}}^{\le 5}(1) = 1$, $I_{\mathrm{H}}^{\le 5}(q_0^2) = \frac{2\cdot 1 + 16\cdot (1/4)}{24} = \frac{1}{4}$, $I_{\mathrm{H}}^{\le 5}(q_0^4) = \frac{2\cdot 1 + 16\cdot(1/16)}{24} = \frac{1}{8}$, and $I_{\mathrm{H}}^{\le 5}(q_0^2 q_1^2) = \frac{16\cdot(1/16)}{24} = \frac{1}{24}$, matching~\eqref{eq:s3-beta} identically (Lean \texttt{haarDeg5\_matches\_S3\_moments}; all 126 monomials audited in SymPy Suite~5). At degree~6, $I_{\mathrm{H}}^{\le 5}(q_0^6) = \frac{2 + 16/64}{24} = \frac{3}{32}$ while~\eqref{eq:s3-beta} gives $\frac{5\cdot 3\cdot 1}{2^3 \cdot 4!} = \frac{5}{64}$.
+\end{proof}
+
+Applying $I_{\mathrm{H}}^{\le 5}$ yields a striking two-way annihilation law for the bare mixed edge operator and an exact orbit projection for $W^{\mathrm{cross}}_{\alpha,\beta}$:
+
+\begin{theorem}[Weingarten orbit projection and two-way annihilation of the bare mixed operator]
+\label{thm:piext-annihilation}
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{Adjoint average vanishing:} $\int_{\SU(2)} R(h)_{ml}\,d\muH(h) = 0$ for all $l, m \in \{1, 2, 3\}$.
+\item \emph{Weingarten two-trace projection:} For all $A, B \in \mathrm{Quat}(F)$, $\int_{\SU(2)} \tr_2(Az)\,\tr_2(z^{-1}B)\,d\muH(z) = \frac{1}{4}\tr_2(AB)$. Consequently, for every $a \in \SU(2)^4$,
+\begin{equation}
+\label{eq:piext-cross}
+\bigl(\Piext W^{\mathrm{cross}}_{\alpha,\beta}\bigr)(a) = \frac{1}{4}\,W_{\alpha,\beta}(a) = \frac{1}{4}\,W^{(2)}_{\beta,\alpha}(r(a)).
+\end{equation}
+\item \emph{Two-way bare-mixed orbit annihilation:} For every $\bar{f} \in C^2(\SU(2)^2)$,
+\begin{equation}
+\label{eq:piext-bare-zero}
+\Piext\!\left(\sum_{k=1}^3 D_{1,k} D_{2,k}(\bar{f}\circ r)\right) = 0.
+\end{equation}
+In particular, on $W_{\alpha,\beta}$,~\eqref{eq:piext-bare-zero} holds simultaneously via (a) averaging $R(a_3 a_4^{-1})$ to $0$ in~\eqref{eq:mixed-W4-dual} and (b) cancelling $\Piext(\frac{1}{4} W_{\alpha,\beta} - W^{\mathrm{cross}}_{\alpha,\beta}) = \frac{1}{4} W_{\alpha,\beta} - \frac{1}{4} W_{\alpha,\beta} = 0$ via~\eqref{eq:piext-cross}. Hence $\langle W^{\mathrm{rev}}_{\alpha,\beta}, \sum_k D_{1,k} D_{2,k} W_{\alpha,\beta} \rangle_{L^2(\SU(2)^4)} = 0$, whereas on the canonical Ward slice $\langle W^{(2),\mathrm{rev}}_{\beta,\alpha}, M_{12} W^{(2)}_{\beta,\alpha} \rangle_{L^2(\SU(2)^2)} = -\frac{3}{32} \ne 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Parts (i)--(ii) have degree $\le 2$ in the integration variable, so $I_{\mathrm{H}}^{\le 5}$ is exact and certifies both directly (Lean \texttt{haarDeg5\_adjoint\_SO3\_average\_zero}, \texttt{haarDeg5\_weingarten\_and\_piExt\_wilsonCross}, \texttt{piExt\_annihilates\_bare\_mixed\_operator}). For~\eqref{eq:piext-bare-zero}, under $O_x E_y$, $r(a)$ is fixed while $h = a_3 a_4^{-1}$ is replaced by $a_3 x y^{-1} a_4^{-1}$, whose Haar distribution over $(x, y) \in \SU(2)^2$ is $\muH$; integrating~\eqref{eq:mixed-general-twist} against $d\muH(h)$ annihilates every entry by~(i). Finally, the exact $L^2(\SU(2)^2)$ pairing $\int \tr_2(u v^{-1})[-\frac{1}{4}\tr_2(uv) - \frac{1}{2}\tr_2(u v^{-1})]\,d\muH^{\otimes 2} = -\frac{1}{4}(-\frac{1}{8}) - \frac{1}{2}(\frac{1}{4}) = -\frac{3}{32}$ (SymPy Suite~5).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_adjoint_twist_and_orbit_collapse.pdf}
+\caption{Panel~A: Exact $\SU(N)$ trace-skein obstruction defect $\Delta_N = 16(N-2)/N^2$ from Theorem~\ref{thm:suN-obstruction}, vanishing uniquely at $N = 2$ and strictly positive for all $N \ge 3$. Panel~B: Gauge-angle dependence of the bare mixed edge operator $\sum_k D_{1,k} D_{2,k} W_{I,I}$ along $h(\theta) = \exp(-\theta X_3)$ at fixed quotient $(u, v) = ((\frac{3}{5},\frac{4}{5},0,0), (\frac{1}{2},\frac{1}{2},\frac{1}{2},\frac{1}{2}))$; it matches the Ward operator $M_{12} W^{(2)}(r(a))$ at the center $h = \pm I$ ($\theta \in \{0, 2\pi\}$) while averaging to $0$ over the extended-gauge orbit.}
+\label{fig:twist-obstruction}
+\end{figure}
+
+Finally, we determine the complete representation-theoretic structure of $L^2_{\mathrm{ext}}(\SU(2)^4)$ and the exact action of $\Piext$ on two-petal character products and Yang--Mills heat kernels. For $n \in \mathbb{N}$, let $V_{n/2}$ be the $(n+1)$-dimensional irreducible spin-$n/2$ representation of $\SU(2)$ with character $\chi_n(g) = U_n(\tr_2(g))$ (Chebyshev polynomial of the second kind) and Casimir eigenvalue $c_n = \frac{n(n+2)}{4}$.
+
+\begin{theorem}[Peter--Weyl spin-locking and two-petal character orbit projection]
+\label{thm:peter-weyl}
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{Spin-locking selection rule:} In the Peter--Weyl decomposition of $L^2(\SU(2)^4)$, the extended-gauge-invariant subspace $L^2_{\mathrm{ext}}(\SU(2)^4)$ consists precisely of the pairwise spin-locked sectors $j_1 = j_3$ and $j_2 = j_4$:
+\begin{equation}
+L^2_{\mathrm{ext}}\bigl(\SU(2)^4\bigr) = \widehat{\bigoplus_{j_o, j_e \in \frac{1}{2}\mathbb{N}}} \mathrm{span}\!\left\{ D^{j_e}_{ab}(a_2 a_4^{-1})\, D^{j_o}_{cd}(a_1 a_3^{-1}) \right\} \cong L^2\bigl(\SU(2)^2\bigr).
+\end{equation}
+In particular, at equal spin $j = n/2$ on all four edges, $\dim \mathrm{Inv}_{\SU(2)}(V_j^{\otimes 4}) = 2j + 1 = n + 1$ under ordinary vertex gauge symmetry, whereas $\dim \mathrm{Inv}_{\SU(2)^2}(V_j^{\otimes 4}) = 1$ under extended gauge symmetry.
+\item \emph{All-$(n, m)$ two-petal character projection:} For all integers $n, m \ge 0$, all $\alpha, \beta \in \SU(2)$, and all $a \in \SU(2)^4$,
+\begin{equation}
+\label{eq:char-conv}
+\Piext\!\left[\chi_n(a_3^{-1}\beta a_2)\,\chi_m(a_4^{-1}\alpha a_1)\right](a) = \frac{\delta_{nm}}{n+1}\,\chi_n\!\bigl(a_3^{-1}\beta a_2 a_4^{-1}\alpha a_1\bigr) = \frac{\delta_{nm}}{n+1}\,\chi_n(\beta u \alpha v).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Right multiplication by $(x, y) \in \SU(2)^2$ acts on $D^{j_1}(a_1)\otimes D^{j_2}(a_2)\otimes D^{j_3}(a_3)\otimes D^{j_4}(a_4)$ via $V_{j_1}\otimes V_{j_3}$ (for $x$) and $V_{j_2}\otimes V_{j_4}$ (for $y$). By Schur's lemma and self-duality of $\SU(2)$ irreps, $\dim(V_{j_1}\otimes V_{j_3})^{\SU(2)} = \delta_{j_1, j_3}$ and $\dim(V_{j_2}\otimes V_{j_4})^{\SU(2)} = \delta_{j_2, j_4}$, with unique invariant contractions producing matrix entries of $a_1 a_3^{-1}$ and $a_2 a_4^{-1}$. For ordinary vertex invariance at equal spin $j$, $V_j \otimes V_j \cong \bigoplus_{k=0}^{2j} V_k$, so $\dim (V_j^{\otimes 4})^{\SU(2)} = \sum_{k=0}^{2j} \dim(V_k \otimes V_k)^{\SU(2)} = 2j + 1$.
+(ii) Under $O_x E_y$ with $z = y x^{-1}$, $A = a_3^{-1}\beta a_2$, $B = a_4^{-1}\alpha a_1$, the orbit integral reduces by right-invariance of $\muH$ to $\int_{\SU(2)} \chi_n(A z)\,\chi_m(z^{-1} B)\,d\muH(z)$. Writing $\chi_n(Az) = \sum_{p,q} D^{n/2}_{pq}(A) D^{n/2}_{qp}(z)$ and $\chi_m(z^{-1}B) = \sum_{r,s} \overline{D^{m/2}_{sr}(z)} D^{m/2}_{sr}(B)$ and applying Peter--Weyl orthogonality $\int_{\SU(2)} D^{n/2}_{qp}(z) \overline{D^{m/2}_{sr}(z)}\,d\muH(z) = \frac{\delta_{nm}}{n+1}\delta_{qs}\delta_{pr}$ gives $\frac{\delta_{nm}}{n+1}\sum_{p,q} D^{n/2}_{pq}(A) D^{n/2}_{qp}(B) = \frac{\delta_{nm}}{n+1}\chi_n(AB)$. For $n, m \in \{0, 1, 2\}$, this identity is additionally proved purely algebraically in Lean (\texttt{haarDeg5\_character\_convolution\_012}) via the quartic isotropic law \texttt{haarDeg5\_quartic\_isotropic}, and verified symbolically for all 25 pairs $0 \le n, m \le 4$ (degree $\le 8$) in SymPy Suite~6.
+\end{proof}
+
+\begin{corollary}[Two-petal heat-kernel orbit collapse and alternating area annihilation]
+\label{thm:heat-kernel-collapse}
+Let $p_t(g) := \sum_{n=0}^\infty (n+1) e^{-\frac{n(n+2)}{4} t} \chi_n(g)$ ($t > 0$) be the normalized $\SU(2)$ heat kernel (solving $\partial_t p_t = \Delta_{\SU(2)} p_t$), and define the two-petal Yang--Mills probability density $\rho_{t_1,t_2}(a) := p_{t_1}(a_3^{-1}\beta a_2)\,p_{t_2}(a_4^{-1}\alpha a_1)$ on $\SU(2)^4$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item The extended-gauge orbit average of $\rho_{t_1,t_2}$ collapses identically to the single-loop heat kernel of summed area $t_1 + t_2$:
+\begin{equation}
+\label{eq:hk-collapse}
+\bigl(\Piext \rho_{t_1,t_2}\bigr)(a) = p_{t_1 + t_2}\!\bigl(a_3^{-1}\beta a_2 a_4^{-1}\alpha a_1\bigr) = p_{t_1 + t_2}(\beta u \alpha v).
+\end{equation}
+\item For every extended-gauge-invariant observable $F = \bar{F}\circ r \in L^1(\SU(2)^4)$,
+\begin{equation}
+\mathbb{E}_{\rho_{t_1,t_2}}[F] = \int_{\SU(2)^2} \bar{F}(u, v)\, p_{t_1 + t_2}(\beta u \alpha v)\,d\muH(u)\,d\muH(v), \qquad (\partial_{t_1} - \partial_{t_2})\,\mathbb{E}_{\rho_{t_1,t_2}}[F] = 0.
+\end{equation}
+In particular, $\mathbb{E}_{\rho_{t_1,t_2}}[W_{\alpha,\beta}] = e^{-\frac{3}{4}(t_1+t_2)}$, $\mathbb{E}_{\rho_{t_1,t_2}}[W^{\mathrm{split}}_{\alpha,\beta}] = \frac{1}{4} e^{-\frac{3}{4}(t_1+t_2)}$, and $\mathbb{E}_{\rho_{t_1,t_2}}[W^{\mathrm{rev}}_{\alpha,\beta}] = -\frac{1}{2} e^{-\frac{3}{4}(t_1+t_2)}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For $t_1, t_2 > 0$, the heat-kernel series converge absolutely and uniformly on $\SU(2)$ since $|\chi_n(g)| \le n+1$ and $c_n = \frac{n(n+2)}{4}$ grows quadratically. Interchanging $\Piext$ with summation and applying~\eqref{eq:char-conv} gives
+\begin{align*}
+\bigl(\Piext \rho_{t_1,t_2}\bigr)(a) &= \sum_{n,m=0}^\infty (n+1)(m+1) e^{-c_n t_1 - c_m t_2} \frac{\delta_{nm}}{n+1}\chi_n(\beta u \alpha v) \\
+&= \sum_{n=0}^\infty (n+1) e^{-c_n(t_1+t_2)}\chi_n(\beta u \alpha v) = p_{t_1+t_2}(\beta u \alpha v).
+\end{align*}
+By self-adjointness of $\Piext$ and $\Piext F = F$, $\mathbb{E}_{\rho_{t_1,t_2}}[F] = \langle F, \rho_{t_1,t_2}\rangle = \langle F, \Piext\rho_{t_1,t_2}\rangle$, which depends on $(t_1, t_2)$ solely through $t_1 + t_2$, forcing $(\partial_{t_1} - \partial_{t_2})\mathbb{E}_{\rho_{t_1,t_2}}[F] = 0$. The closed-form expectations follow by setting $X = \beta u$, $Y = \alpha v$, $W = XY$ and using $\int \tr_2(W) p_T(W)\,d\muH = \frac{1}{2}\int \chi_1(W) p_T(W)\,d\muH = e^{-3T/4}$, $\int \tr_2(X)\tr_2(X^{-1}W)\,d\muH(X) = \frac{1}{4}\tr_2(W)$, and~\eqref{eq:four-edge-skein}.
+\end{proof}
+
+\begin{remark}[Meaning of $\kappa = 2$ and why four distinct faces are structurally necessary]
+\label{rem:kappa-and-open}
+In the Driver--Hall--Kemp normalization~\cite{DriverHallKemp2017} (and our companion Ward record~\cite{ErikssonWard}), the quadratic Casimir of the fundamental $\SU(2)$ representation with $X_k = \frac{i}{2}\sigma_k$ is $-\frac{3}{4}$, while the planar Makeenko--Migdal alternating four-face derivative takes the form $(\partial_{t_1} - \partial_{t_2} + \partial_{t_3} - \partial_{t_4})\mathbb{E}[F] = -\kappa \sum_{k=1}^3 \mathbb{E}[D_{1,k} D_{2,k} F]$ with normalization factor $\kappa = 2$ (reflecting $\tr_2(X_a X_b) = -\frac{1}{4}\delta_{ab}$ versus the unit-norm Killing inner product $\langle X_a, X_b\rangle = \frac{1}{2}\delta_{ab}$, as verified on the nested figure-eight benchmark in~\cite{ErikssonWard}). Corollary~\ref{thm:heat-kernel-collapse} gives an exact geometric explanation of why a two-petal density $\rho_{t_1,t_2}$ cannot support a nonzero alternating area variation on extended-gauge-invariant observables: its projection $\Piext \rho_{t_1,t_2} = p_{t_1+t_2}(\beta u \alpha v)$ depends only on the summed area $t_1 + t_2$. Generating a genuine alternating area variation strictly requires four distinct faces coupled to the exterior arcs $\alpha, \beta$ beyond the local two-petal reduction.
+\end{remark}
+
+\section{Exact Rational Witnesses, Lean~4.36.0 Architecture, and Zero-Float Audit}
+\label{sec:witnesses}
+
+To provide concrete, hand-checkable numerical certificates matching both Lean and Python byte-for-byte with zero floating-point arithmetic, we evaluate our theorems on the non-commuting Pythagorean unit-quaternion configuration $a^\star = (a_1^\star, a_2^\star, a_3^\star, a_4^\star) \in \SU(2)^4 \cap \mathbb{Q}^4$ defined by
+\[
+a_1^\star = \bigl(\tfrac{3}{5},\tfrac{4}{5},0,0\bigr),\quad
+a_2^\star = \bigl(\tfrac{1}{2},\tfrac{1}{2},\tfrac{1}{2},\tfrac{1}{2}\bigr),\quad
+a_3^\star = \bigl(\tfrac{2}{3},0,\tfrac{2}{3},\tfrac{1}{3}\bigr),\quad
+a_4^\star = \bigl(\tfrac{5}{13},0,0,\tfrac{12}{13}\bigr),
+\]
+with exterior arcs $\alpha^\star = (\frac{3}{5},0,\frac{4}{5},0)$, $\beta^\star = (\frac{1}{2},-\frac{1}{2},\frac{1}{2},-\frac{1}{2})$ and gauge parameters $x^\star = (0,\frac{3}{5},\frac{4}{5},0)$, $y^\star = (\frac{12}{13},\frac{5}{13},0,0)$. Table~\ref{tab:witnesses} summarizes all six certified witness suites reproduced in \texttt{data/exact\_verification\_report.json}.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exact rational and symbolic certificates across all six verification suites (zero floating-point operations; all Lean witnesses verified with zero \texttt{native\_decide}).}
+\label{tab:witnesses}
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.3cm} X}
+\toprule
+\textbf{Witness} & \textbf{Quantity Tested} & \textbf{Exact Rational / Symbolic Value} & \textbf{Certification} \\
+\midrule
+W1 & $W_{\alpha^\star,\beta^\star}(a^\star) = W^{(2)}_{\beta^\star,\alpha^\star}(r(a^\star))$ & $\frac{463}{650}$; $W^{\mathrm{split}} = \frac{493}{975}$, $W^{\mathrm{rev}} = \frac{583}{1950}$ & Lean \texttt{witness\_W1\_orbit\_and\_skein} + SymPy Suite~1 ($W+W^{\mathrm{rev}} = \frac{986}{975} = 2W^{\mathrm{split}}$) \\
+W2 & $\SU(N)$ skein defect $\Delta_N = \frac{16(N-2)}{N^2}$ & $N=2: 0$; $N=3: \frac{16}{9}$; $N=4: 2$; $N=5: \frac{48}{25}$; non-diag $\SU(3)$: $-\frac{32}{585}$ & Lean \texttt{suN\_trace\_skein\_obstruction\_all\_N} + SymPy Suite~2 ($N \in \{2,3,4,5,6,8,10\}$) \\
+W3 & $W^{\mathrm{cross}}$ under $V_{x^\star}, O_{x^\star}, E_{y^\star}$ & Base \& $V_{x^\star}$: $\frac{79}{130}$; odd defect $-\frac{8559}{16250}$; even defect $-\frac{219}{1690}$ & Lean \texttt{witness\_W3\_cross\_breaks\_extended} + SymPy Suite~3 \\
+W4 & Bare mixed vs.\ Ward $M_{12}$ off-slice & Bare = twisted $= -\frac{1117}{2600}$; $M_{12} = -\frac{511}{1560}$; gap $= -\frac{199}{1950}$; $\Delta_j W = -\frac{1389}{2600}$ & Lean \texttt{witness\_W4\_off\_slice\_adjoint\_twist} + SymPy Suite~4 (on-slice exact at $h=\pm I$) \\
+W5 & 24-cell 5-design \& $L^2$ Haar pairings & 126/126 monomials ($\deg\le 5$); $\deg 6$ gap $+\frac{1}{64}$; $\langle W^{\mathrm{rev}}, M_{12} W\rangle = -\frac{3}{32}$ vs.\ $0$ & Lean \texttt{haarDeg5\_matches\_S3\_moments} + SymPy Suite~5 \\
+W6 & Two-petal $\chi_n\chi_m$ convolution \& heat kernel & Exact $\frac{\delta_{nm}}{n+1}\chi_n(AB)$ for 25 pairs ($0\le n,m\le 4$); $(\partial_{t_1}-\partial_{t_2})\mathbb{E} = 0$ & Lean ($n,m\le 2$) + SymPy Suite~6 ($n,m\le 4$, up to degree~8) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reproducibility and public repository.}
+All source artifacts are released under the MIT license at \url{https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2} (release tag \texttt{v1.0.0}, with automated GitHub Actions CI verifying both Lean~4.36.0 and Python/pytest on \texttt{main} and release tags):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \texttt{lean/SU2CrossingExtendedGauge.lean} and \texttt{lean/AuditAxioms.lean}: standalone zero-Mathlib Lean~4.36.0 formalization (importing only \texttt{Init.Grind.Ring}), compiled with \texttt{lean -DwarningAsError=true}, containing \textbf{44} audited public theorems, zero \texttt{sorry}, zero warnings, zero \texttt{native\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}.
+\item \texttt{src/ast\_zero\_float\_audit.py}, \texttt{src/exact\_verify.py}, \texttt{tests/test\_verification.py}, and \texttt{data/exact\_verification\_report.json}: AST zero-float audit (0 violations across all 3 source/test files), all 6 exact rational/symbolic suites, and \textbf{7/7} passing \texttt{pytest -W error} checks.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have upgraded \texttt{ARR-2026-0JTZHGRV1C8G98TM} into a self-contained, publicly reproducible, machine-checked theory of extended gauge invariance at a simple four-edge $\SU(2)$ crossing. By separating general-group principal-bundle and analytic descent (Theorems~\ref{thm:general-group-actions}--\ref{thm:analytic-descent}) from $\SU(2)$-specific trace-skein closure and its all-$N \ge 3$ obstruction (Theorems~\ref{thm:four-obs-reduction}--\ref{thm:suN-obstruction}), classifying all four crossing observables (Theorem~\ref{thm:cross-breaking}), deriving the exact $\SO(3)$ adjoint-twist differential lift and two-way orbit annihilation of the bare mixed edge operator (Theorems~\ref{thm:adjoint-so3}--\ref{thm:piext-annihilation}), and proving two-petal irreducible character and heat-kernel orbit collapse (Theorem~\ref{thm:peter-weyl} and Corollary~\ref{thm:heat-kernel-collapse}), this paper closes every local geometric, analytic, and reproducibility gap of Version~1 while keeping the open global Makeenko--Migdal boundaries explicitly delineated.
+
+\appendix
+
+\section{Verbatim Core Lean~4.36.0 Definitions and Theorem-to-Declaration Audit Map}
+\label{app:lean}
+
+To make the formalization directly auditable from the manuscript PDF alone, Listing~\ref{lst:lean-core} prints the verbatim core Lean~4.36.0 definitions from \texttt{lean/SU2CrossingExtendedGauge.lean}, and Table~\ref{tab:lean-map} maps every major theorem of the paper to its exact audited Lean declaration name in \texttt{lean/AuditAxioms.lean}.
+
+\begin{lstlisting}[caption={Verbatim core definitions from \texttt{lean/SU2CrossingExtendedGauge.lean} (Lean~4.36.0, zero Mathlib).},label={lst:lean-core}]
+class Grp (G : Type) where
+  mul : G → G → G; one : G; inv : G → G
+  mul_assoc : ∀ a b c : G, mul (mul a b) c = mul a (mul b c)
+  one_mul : ∀ a : G, mul one a = a; mul_one : ∀ a : G, mul a one = a
+  inv_mul_cancel : ∀ a : G, mul (inv a) a = one; mul_inv_cancel : ∀ a : G, mul a (inv a) = one
+
+abbrev Config (G : Type) := Fin 4 → G
+def oddAction (x : G) (a : Config G) : Config G := mk4 (a 0 ⋆ x) (a 1) (a 2 ⋆ x) (a 3)
+def evenAction (y : G) (a : Config G) : Config G := mk4 (a 0) (a 1 ⋆ y) (a 2) (a 3 ⋆ y)
+def vertexAction (x : G) (a : Config G) : Config G := mk4 (a 0 ⋆ x) (a 1 ⋆ x) (a 2 ⋆ x) (a 3 ⋆ x)
+structure ExtendedGaugeInvariant {Y : Type} (f : Config G → Y) : Prop where
+  odd_inv : ∀ (a : Config G) (x : G), f (oddAction x a) = f a
+  even_inv : ∀ (a : Config G) (y : G), f (evenAction y a) = f a
+def quotientR (a : Config G) : G × G := (a 1 ⋆ (a 3)⁻¹, a 0 ⋆ (a 2)⁻¹)
+def sectionS (p : G × G) : Config G := mk4 p.2 p.1 𝟏 𝟏
+def psiSplit (a : Config G) : (G × G) × (G × G) := (quotientR a, (a 3, a 2))
+def haarDeg5 (f : Quat F → F) : F := (1 / 24 : F) * sumList (bt24.map f)
+\end{lstlisting}
+
+\begin{table}[ht]
+\centering
+\caption{Exact theorem-to-declaration map for \texttt{lean/SU2CrossingExtendedGauge.lean} (44 audited declarations in \texttt{AuditAxioms.lean}; every theorem depends strictly on a subset of \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean-map}
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}p{6.5cm} X}
+\toprule
+\textbf{Paper Result} & \textbf{Audited Lean Declaration(s)} & \textbf{Axioms} \\
+\midrule
+Thm~\ref{thm:general-group-actions} (Half-actions, commutation, freeness) & \texttt{oddAction\_laws}, \texttt{evenAction\_laws}, \texttt{oddAction\_evenAction\_commute}, \texttt{vertexAction\_eq\_even\_odd}, \texttt{extendedGaugeInvariant\_implies\_vertex}, \texttt{extendedAction\_free} & \texttt{propext} (or none) \\
+Thm~\ref{thm:bundle-trivialization} (Quotient, fibers, factorization, $\Psi$) & \texttt{quotientR\_extendedGaugeInvariant}, \texttt{quotientR\_section\_and\_canonical}, \texttt{orbit\_fiber\_iff}, \texttt{universal\_factorization\_iff}, \texttt{descended\_unique}, \texttt{psiSplit\_bijection\_and\_equivariance} & \texttt{propext} (or none) \\
+Sec.~\ref{sec:trichotomy} ($\mathrm{Quat}\cong\mathrm{Mat}_2$, cyclicity, Cayley--Hamilton) & \texttt{quat\_toMat2\_hom}, \texttt{quat\_ring\_and\_trace\_cyclicity}, \texttt{su2\_cayley\_hamilton\_and\_skein} & Standard $\subseteq\{\text{p,C,Q}\}$ \\
+Thms~\ref{thm:four-obs-reduction}--\ref{thm:cross-breaking} (Trichotomy, $\SU(2)$ skein, all-$N\ge 3$ defect) & \texttt{fourEdge\_to\_twoEdge\_complete\_reduction}, \texttt{wilson4/Split/Rev\_extendedGaugeInvariant}, \texttt{fourEdge\_su2\_trace\_skein\_identity}, \texttt{suN\_trace\_skein\_obstruction\_all\_N}, \texttt{wilsonCross\_vertexInvariant} & Standard $\subseteq\{\text{p,C,Q}\}$ \\
+Thms~\ref{thm:adjoint-so3}--\ref{thm:left-outer} (Pauli/Fierz, $\SO(3)$ lift, Laplacian, mixed dual, left ops) & \texttt{pauli\_lie\_orthogonality\_and\_casimir}, \texttt{su2\_fierz\_identity}, \texttt{adjoint\_SO3\_action\_and\_orthogonality}, \texttt{adjoint\_SO3\_kernel\_is\_center}, \texttt{infinitesimal\_extended\_gauge\_annihilation}, \texttt{right\_generator\_adjoint\_pushforward}, \texttt{single\_edge\_laplacian\_gauge\_invariant}, \texttt{mixed\_bare\_operator\_fierz\_and\_adjoint\_twist}, \texttt{mixed\_diagonal\_slice\_and\_left\_generator\_descent} & Standard $\subseteq\{\text{p,C,Q}\}$ \\
+Thms~\ref{thm:bt24-design}--\ref{thm:peter-weyl} (24-cell 5-design, Weingarten, $\Piext$ zero, $\chi_{0,1,2}$) & \texttt{haarDeg5\_matches\_S3\_moments}, \texttt{haarDeg5\_right\_invariant\_bilinear}, \texttt{haarDeg5\_adjoint\_SO3\_average\_zero}, \texttt{haarDeg5\_weingarten\_and\_piExt\_wilsonCross}, \texttt{piExt\_annihilates\_bare\_mixed\_operator}, \texttt{haarDeg5\_quartic\_isotropic}, \texttt{haarDeg5\_character\_convolution\_012} & Standard $\subseteq\{\text{p,C,Q}\}$ \\
+Sec.~\ref{sec:witnesses} (Exact rational witnesses W1, W3, W4) & \texttt{witness\_W1\_orbit\_and\_skein}, \texttt{witness\_W3\_cross\_breaks\_extended}, \texttt{witness\_W4\_off\_slice\_adjoint\_twist} & Standard $\subseteq\{\text{p,C,Q}\}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,55 @@
+import SU2CrossingExtendedGauge
+
+-- Section 1: General-Group Extended Gauge Symmetry & Quotient Universality
+#print axioms SU2CrossingExtendedGauge.grp_inv_one
+#print axioms SU2CrossingExtendedGauge.grp_inv_inv
+#print axioms SU2CrossingExtendedGauge.grp_mul_inv_rev
+#print axioms SU2CrossingExtendedGauge.oddAction_laws
+#print axioms SU2CrossingExtendedGauge.evenAction_laws
+#print axioms SU2CrossingExtendedGauge.oddAction_evenAction_commute
+#print axioms SU2CrossingExtendedGauge.vertexAction_eq_even_odd
+#print axioms SU2CrossingExtendedGauge.extendedGaugeInvariant_implies_vertex
+#print axioms SU2CrossingExtendedGauge.extendedAction_free
+#print axioms SU2CrossingExtendedGauge.quotientR_extendedGaugeInvariant
+#print axioms SU2CrossingExtendedGauge.quotientR_section_and_canonical
+#print axioms SU2CrossingExtendedGauge.orbit_fiber_iff
+#print axioms SU2CrossingExtendedGauge.universal_factorization_iff
+#print axioms SU2CrossingExtendedGauge.descended_unique
+#print axioms SU2CrossingExtendedGauge.psiSplit_bijection_and_equivariance
+
+-- Section 2: Concrete SU(2) Model & Four-Observable Crossing Trichotomy
+#print axioms SU2CrossingExtendedGauge.quat_toMat2_hom
+#print axioms SU2CrossingExtendedGauge.quat_ring_and_trace_cyclicity
+#print axioms SU2CrossingExtendedGauge.su2_cayley_hamilton_and_skein
+#print axioms SU2CrossingExtendedGauge.fourEdge_to_twoEdge_complete_reduction
+#print axioms SU2CrossingExtendedGauge.wilson4_extendedGaugeInvariant
+#print axioms SU2CrossingExtendedGauge.wilsonSplit_extendedGaugeInvariant
+#print axioms SU2CrossingExtendedGauge.wilsonRev_extendedGaugeInvariant
+#print axioms SU2CrossingExtendedGauge.fourEdge_su2_trace_skein_identity
+#print axioms SU2CrossingExtendedGauge.suN_trace_skein_obstruction_all_N
+#print axioms SU2CrossingExtendedGauge.wilsonCross_vertexInvariant
+
+-- Section 3: Pauli Lie Algebra, SO(3) Adjoint Twist & Differential Pushforward
+#print axioms SU2CrossingExtendedGauge.pauli_lie_orthogonality_and_casimir
+#print axioms SU2CrossingExtendedGauge.su2_fierz_identity
+#print axioms SU2CrossingExtendedGauge.adjoint_SO3_action_and_orthogonality
+#print axioms SU2CrossingExtendedGauge.adjoint_SO3_kernel_is_center
+#print axioms SU2CrossingExtendedGauge.infinitesimal_extended_gauge_annihilation
+#print axioms SU2CrossingExtendedGauge.right_generator_adjoint_pushforward
+#print axioms SU2CrossingExtendedGauge.single_edge_laplacian_gauge_invariant
+#print axioms SU2CrossingExtendedGauge.mixed_bare_operator_fierz_and_adjoint_twist
+#print axioms SU2CrossingExtendedGauge.mixed_diagonal_slice_and_left_generator_descent
+
+-- Section 4: 24-Cell Spherical 5-Design Exact S^3 Haar Functional & Orbit Projection
+#print axioms SU2CrossingExtendedGauge.haarDeg5_matches_S3_moments
+#print axioms SU2CrossingExtendedGauge.haarDeg5_right_invariant_bilinear
+#print axioms SU2CrossingExtendedGauge.haarDeg5_adjoint_SO3_average_zero
+#print axioms SU2CrossingExtendedGauge.haarDeg5_weingarten_and_piExt_wilsonCross
+#print axioms SU2CrossingExtendedGauge.piExt_annihilates_bare_mixed_operator
+#print axioms SU2CrossingExtendedGauge.haarDeg5_quartic_isotropic
+#print axioms SU2CrossingExtendedGauge.haarDeg5_character_convolution_012
+
+-- Section 5: Concrete Exact Rational Witnesses
+#print axioms SU2CrossingExtendedGauge.witness_W1_orbit_and_skein
+#print axioms SU2CrossingExtendedGauge.witness_W3_cross_breaks_extended
+#print axioms SU2CrossingExtendedGauge.witness_W4_off_slice_adjoint_twist
