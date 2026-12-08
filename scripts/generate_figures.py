@@ -44,7 +44,7 @@ def make_fig1(out_path: pathlib.Path) -> None:
                     bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="none", alpha=0.92))
 
     # Top row: principal bundle & trivialization
-    ax.text(5.25, 5.02, "A. General-Group Principal Bundle & Analytic Descent  (Thms 1.1–1.12, 2.1)",
+    ax.text(5.25, 5.02, "A. General-Group Principal Bundle & Analytic Descent  (Thms 2.2–2.4)",
             ha="center", va="top", fontsize=10.2, fontweight="bold", color="#102A43")
 
     box(0.25, 3.15, 2.75, 1.50,
@@ -77,7 +77,7 @@ def make_fig1(out_path: pathlib.Path) -> None:
     arrow(7.45, 3.22, 3.00, 3.22, label=r"section $s$ ($r\circ s=\mathrm{id}$)", rad=0.14, color="#1F4E79", ls="--", ly=-0.42)
 
     # Bottom row: four-observable trichotomy & verification boundary
-    ax.text(5.25, 2.42, "B. Crossing-Observable Invariance Trichotomy & Makeenko–Migdal Boundary  (Thms 2.4–2.10, 4.4–4.6)",
+    ax.text(5.25, 2.42, "B. Crossing-Observable Invariance Trichotomy & Makeenko–Migdal Boundary  (Thms 3.2–3.4, 5.2–5.4)",
             ha="center", va="top", fontsize=10.2, fontweight="bold", color="#102A43")
 
     box(0.25, 0.25, 3.25, 1.85,
@@ -136,7 +136,7 @@ def make_fig2(out_path: pathlib.Path) -> None:
     ax1.set_xticks(ns)
     ax1.set_xlabel(r"Special unitary rank $N$ in $\mathrm{SU}(N)$", fontsize=9.5)
     ax1.set_ylabel(r"Trace-skein defect $\Delta_N = \frac{16(N-2)}{N^2}$", fontsize=9.5)
-    ax1.set_title(r"A. Exact $\mathrm{SU}(N)$ Trace-Skein Obstruction (Thm 2.9)", fontsize=10.0, fontweight="bold")
+    ax1.set_title(r"A. Exact $\mathrm{SU}(N)$ Trace-Skein Obstruction (Thm 3.3)", fontsize=10.0, fontweight="bold")
     ax1.set_ylim(0, 2.35)
     ax1.grid(axis="y", linestyle=":", alpha=0.55)
 
@@ -183,12 +183,12 @@ def make_fig2(out_path: pathlib.Path) -> None:
     ax2.axhline(0.0, color="#1E6B43", linewidth=1.3, linestyle=":",
                 label=r"Orbit average $\Pi_{\mathrm{ext}}(\sum_k D_{1,k}D_{2,k}W) = 0$")
     ax2.scatter([0.0, 2.0], [ward_val, ward_val], color="#1F4E79", zorder=5, s=36)
-    ax2.annotate(r"Center $h=\pm I$", xy=(0.0, ward_val), xytext=(0.24, ward_val - 0.095),
+    ax2.annotate(r"Center $h=\pm I$", xy=(0.0, ward_val), xytext=(0.28, ward_val + 0.085),
                  arrowprops=dict(arrowstyle="->", color="#1F4E79", lw=1.0),
                  fontsize=8.0, color="#1F4E79", fontweight="bold")
     ax2.set_xlabel(r"Relative gauge rotation $\theta / \pi$ along $h(\theta) = \exp(-\theta X_3)$", fontsize=9.5)
     ax2.set_ylabel("Operator value on fixed quotient $(u, v)$", fontsize=9.5)
-    ax2.set_title(r"B. $\mathrm{SO}(3)$ Adjoint-Twist & Orbit Vanishing (Thms 3.8–4.5)", fontsize=10.0, fontweight="bold")
+    ax2.set_title(r"B. $\mathrm{SO}(3)$ Adjoint-Twist & Orbit Vanishing (Thms 4.3, 5.2)", fontsize=10.0, fontweight="bold")
     ax2.set_xlim(0, 2.0)
     ax2.grid(True, linestyle=":", alpha=0.55)
     ax2.legend(loc="upper right", fontsize=7.6, framealpha=0.95)

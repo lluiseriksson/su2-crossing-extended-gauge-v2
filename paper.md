@@ -92,7 +92,7 @@ the two-petal heat-kernel product collapses under extended-gauge averaging to th
 witness theorems are machine-checked in a standalone zero-Mathlib Lean 4.36.0 library
 (-DwarningAsError=true, zero sorry, zero native_decide, axioms strictly within
 [propext, Classical.choice, Quot.sound]), corroborated by an AST-audited zerofloat Python/SymPy suite (6 suites, 7/7 pytest -W error) in public MIT repository
-https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2 (tag v1.0.0).
+https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2 (tag v1.0.1).
 
 1
 
@@ -222,23 +222,18 @@ Thm 3.3;
 Lean suN_trace_skein_obstruction_all_N;
 SymPy Suite 2 (N = 2 . . . 10)
 
+Analytic
+(C 1 /C 2 ) +
+Lean 4.36.0
+(algebraic) +
+SymPy
 Lean 4.36.0 +
 SymPy
 
-ThmsP 4.1–4.4;
-Lean
-Sec.
-3
-&
-W4;
-exact
-Πext ( D1,k D2,k W ) = 0 by two independent proofs
-
-Lean 4.36.0 +
-SymPy
-
-Thms 5.1–5.2; Lean Sec. 4; SymPy Suite 5 (all 126 monomials
-deg ≤ 5)
+Thms 4.1–4.4; analytic manifold lift +
+PLean Sec. 3 (9 audited
+thms on Wα,β ) & W4; exact Πext ( D1,k D2,k W ) = 0 by
+two proofs
 
 Analytic all-n, m
 + Lean
@@ -265,6 +260,9 @@ local edges and disjoint arcs α, β
 Four-face weak heat-density area
 identity with κ = 2 and continuum
 Makeenko–Migdal equation
+
+Thms 5.1–5.2; Lean Sec. 4; SymPy Suite 5 (all 126 monomials
+deg ≤ 5)
 
 • ARR-2026-5V5K6T6DQT9J8SY6 [8] analyzes gauge-compensated flows T0,t , T1,s on SU(2)4 , the
 discrepancy Cq − CDHK between quotient-lifted and Driver–Hall–Kemp operators, and orthogonal collapse under symplectic Haar averaging.
@@ -426,39 +424,45 @@ k
 H denote the k-fold product Haar probability measure on G .
 (i) Haar-measure preservation: Both half-actions Ox , Ey preserve µ⊗4
 H , the global trivialization
-⊗2
-⊗2
-Ψ is a C ∞ -diffeomorphism satisfying Ψ∗ (µ⊗4
-)
-=
-µ
-⊗
-µ
-,
-and
-the quotient map satisfies
-H
-H
-H
 ⊗4
 ⊗2
-r∗ (µH ) = µH .
-(ii) Regularity descent: Let F denote any of C 0 (continuous), C k (k ∈ N ∪ {∞}), Borel measurable, Lp (µ⊗•
-H ) (1 ≤ p ≤ ∞), or the algebra O(•) of representative (matrix-coefficient)
-functions. A function f : G4 → C is extended-gauge-invariant and belongs to F(G4 ) if and
-only if f¯ := f ◦ s belongs to F(G2 ) and f = f¯ ◦ r. For every 1 ≤ p ≤ ∞, f 7→ f¯ is an
+⊗2
+∞
+Ψ is a C -diffeomorphism satisfying Ψ∗ (µH ) = µH ⊗ µH , and the quotient map satisfies
+⊗2
+r∗ (µ⊗4
+H ) = µH .
+(ii) Regularity and Lp descent: For every pointwise class F ∈ {C 0 , C k (k ∈ N ∪
+{∞}), Borel measurable, O(•)} (where O denotes the algebra of representative / matrixcoefficient functions), a function f : G4 → C is extended-gauge-invariant and belongs
+to F(G4 ) if and only if f¯ := f ◦ s ∈ F(G2 ) and f = f¯ ◦ r. For 1 ≤ p ≤ ∞, letting
+p
+4
+2
+¯
+¯
+Lpext (G4 , µ⊗4
+H ) := {f ∈ L (G ) : ∀(x, y) ∈ G , f ◦ Ox ◦ Ey = f a.e.}, the pullback f 7→ f ◦ r is
 ∼
-isometric isomorphism Lpext (G4 , µ⊗4
-→ Lp (G2 , µ⊗2
-H )−
-H ).
+p
+⊗2
+⊗4
+p
+2
+4
+an isometric isomorphism L (G , µH ) −
+→ Lext (G , µH ) whose inverse sends f to the µ⊗2
+H R
+e
+a.e. well-defined orbit average f (u, v) := G2 f (vgo , uge , go , ge ) dµH (go ) dµH (ge ) (coinciding
+with (Πext f ) ◦ s on the everywhere-invariant representative Πext f ).
 (iii) Integral reduction: For every extended-gauge-invariant f ∈ L1 (G4 , µ⊗4
 H ),
 Z
-G4
+G
 
 f (a) dµ⊗4
 H (a) =
+4
 
 Z
 G2
@@ -502,48 +506,43 @@ Proof. (i) On G4 , Ox and Ey are right translations by (x, 1, x, 1) and (1, y, 1
 2
 µ⊗4
 H . For any bounded Borel H : G × G → C, Tonelli–Fubini and right-invariance of µH under
-−1
-−1
-u 7→ uge and v 7→ vgo at fixed (ge , go ) = (a4 , a3 ) give
+u 7→ uge−1 and v 7→ vgo−1 at fixed (ge , go ) = (a4 , a3 ) give
 Z
-G4
 
 H(Ψ(a)) dµ⊗4
 H (a) =
+G4
 =
 
 Z
 
 Z
 
-
+
 
-2
 2
 ZG Z G
 
-G2 G2
+G2
 
-
+G2
 
-−1
+
 H (a2 a−1
-4 , a1 a3 ), (a4 , a3 ) dµH (a2 ) dµH (a1 ) dµH (a4 ) dµH (a3 )
+, a1 a−1
+), (a4 , a3 ) dµH (a2 ) dµH (a1 )
+4
+3
+2
+
+dµH (a4 ) dµH (a3 )
 
 H (u, v), (ge , go ) dµH (u) dµH (v) dµH (ge ) dµH (go ),
 
 
-⊗2
-⊗2
-⊗4
-⊗2
-proving Ψ∗ (µ⊗4
-H ) = µH ⊗ µH ; applying pr1 yields r∗ (µH ) = µH . (ii) Both r and s are smooth,
-Borel measurable, and polynomial in matrix entries; hence f ∈ F(G4 ) ⇒ f¯ = f ◦ s ∈ F(G2 ) and
-
 5
 
-A. General-Group Principal Bundle & Analytic Descent (Thms 1.1–1.12, 2.1)
+A. General-Group Principal Bundle & Analytic Descent (Thms 2.2–2.4)
 Four-Edge Chart G 4
 
 Ψ (bij.)
@@ -574,10 +573,8 @@ C k, L p,  descent: f = f ̄ ∘ r
 
 section s (r ∘ s = id)
 
-B. Crossing-Observable Invariance Trichotomy & Makeenko–Migdal Boundary (Thms 2.4–2.10, 4.4–4.6)
+B. Crossing-Observable Invariance Trichotomy & Makeenko–Migdal Boundary (Thms 3.2–3.4, 5.2–5.4)
 Extended-Invariant Span (SU(2))
-Πext
-
 (2) ( ( )) (single-trace)
 ( ) = tr ( )tr ( )
 ( ) = tr ( ( ) )
@@ -595,6 +592,8 @@ Wα, β a
 Wαrev
 2 βu αv −1
 ,β a
+
+Πext
 
 Vertex-Only Breaking (W cross)
 
@@ -622,35 +621,49 @@ group principal-bundle trivialization Ψ : G4 −
 descent. Panel B: four-observable crossing invariance trichotomy on SU(2)4 , orbit projection
 Πext collapsing the two-petal word W cross and heat kernel ρt1 ,t2 , and the explicit boundary
 separating certified results from open Makeenko–Migdal inputs.
-conversely f¯ ∈ F(G2 ) ⇒ f = f¯ ◦ rR∈ F(G4 ) for F R∈ {C 0 , C k , C ∞ , Borel, O}. For Lp , the change
-⊗2
 ⊗4
-p
-¯ p ⊗2
-¯
-of variables r∗ (µ⊗4
-H ) = µH gives G4 |f | dµH = G2 |f | dµH (and ess supG4 |f | = ess supG2 |f |
-for p = ∞ since r is a measure-preserving surjection with full-measure fibers). (iii) Immediate
+⊗2
+⊗2
+⊗2
+proving Ψ∗ (µ⊗4
+H ) = µH ⊗ µH ; applying pr1 yields r∗ (µH ) = µH . (ii) Both r and s are smooth,
+Borel measurable, and built from group multiplication and inversion, hence preserve C 0 , C k , C ∞ ,
+Borel measurability, and the Hopf-algebra representative ring O under pullback. For 1 ≤ p < ∞,
+⊗4
+⊗2
 ⊗2
 ¯
-from r∗ (µ⊗4
-H ) = µH applied to f = f ◦r. (iv) Right-invariance of µH ⊗µH makes Πext f extendedgauge-invariant, and Πext f = f whenever f ∈ L2ext (G4 ), giving Π2ext = Πext . Self-adjointness
-follows from Fubini and invariance of µH under inversion (x, y) 7→ (x−1 , y −1 ):
+¯
+¯
+¯
+r∗ (µ⊗4
+H ) = µH gives ∥f ◦r∥Lp (G4 ) = ∥f ∥Lp (G2 ) ; for p = ∞, µH ({|f ◦r| > M }) = µH ({|f | > M })
+p
+for every M ≥ 0, so ∥f¯ ◦ r∥L∞ (G4 ) = ∥f¯∥L∞ (G2 ) . Surjectivity onto Lext (G4 ) follows because for
+p
+2
+e
+any f ∈ Lpext (G4 ), Fubini gives f (a) = (Πext f )(a) = fe(r(a)) for µ⊗4
+H -a.e. a, with f ∈ L (G )
+by Minkowski’s integral inequality (avoiding evaluation of an a.e. class on the measure-zero
+⊗2
+¯
+slice s(G2 )). (iii) Immediate from r∗ (µ⊗4
+H ) = µH applied to f = f ◦ r. (iv) Right-invariance
+of µH ⊗ µH makes Πext f extended-gauge-invariant, and Πext f = f whenever f ∈ L2ext (G4 ),
+giving Π2ext = Πext . Self-adjointness follows from Fubini and invariance of µH under inversion
+(x, y) 7→ (x−1 , y −1 ):
+
 ⟨Πext f, g⟩ =
-
-Z
-
-Z
-
 =
 
 Z
 
 Z
 
-G2
-
-G4
+2
+4
+ZG ZG
 
 G2 G4
 
@@ -667,11 +680,12 @@ and taking g ≡ 1 in ⟨Πext f, g⟩ = ⟨f, Πext g⟩ preserves the total in
 Concrete SU(2) Realization, Four-Observable Trichotomy, and
 All-N ≥ 3 Skein Obstruction
 
-We now specialize to G = SU(2), represented algebraically over any characteristic-0 field F (covering Q, R, and C simultaneously in Lean) by quaternions q = (q0 , q1 , q2 , q3 ) ∈ F 4 corresponding
-to 2 × 2 complex matrices via
+We now specialize to G = SU(2). Algebraically, over any characteristic-0 field F , quaternions
+q = (q0 , q1 , q2 , q3 ) ∈ F 4 embed into 2 × 2 matrices over the quadratic extension F [i] via
 !
 
 g(q) := q0 I2 + i(q1 σ1 + q2 σ2 + q3 σ3 ) =
+6
 
 q0 + iq3 q2 + iq1
 .
@@ -679,29 +693,29 @@ q0 + iq3 q2 + iq1
 
 (10)
 
-Multiplication g(p)g(q) = g(p · q) satisfies (p · q)0 = p0 q0 − p⃗ · ⃗q and −
+Multiplication g(p)g(q) = g(p · q) satisfies (p · q)0 = p0 q0 − p⃗ · ⃗q and −
 p−→
-· q = p0 ⃗q + q0 p⃗ − p⃗ × ⃗q, with
+· q = p0 ⃗q + q0 p⃗ − p⃗ × ⃗q,
 ∗
-∗
-†
-conjugate q = (q0 , −⃗q) matching Hermitian adjoint g(q ) = g(q) , normalized trace tr2 (g(q)) :=
+with conjugate q = (q0 , −⃗q) matching the 2 × 2 matrix adjugate (and coinciding with the
+Hermitian adjoint g(q)† whenever F ⊆ R, e.g. F = Q or R), normalized trace tr2 (g(q)) :=
 1
 2
 2
 2
 2
 2
-4
-2
-∼ 3
-2 Tr(g(q)) = q0 , and det(g(q)) = ∥q∥ := q0 +q1 +q2 +q3 . Thus SU(2) = {q ∈ R : ∥q∥ = 1} = S
-6
-
-with q −1 = q ∗ , and every p, q ∈ SU(2) obeys the SU(2) Cayley–Hamilton law q+q −1 = 2 tr2 (q) I2
-and trace-skein identity
+2 Tr(g(q)) = q0 , and det(g(q)) = ∥q∥ := q0 + q1 + q2 + q3 . Over F = R (and its rational
+∼ S 3 (and
+unit-sphere points F = Q), the unit-norm locus {q ∈ F 4 : ∥q∥2 = 1} realizes SU(2) =
+−1
+∗
+SU(2) ∩ Mat2 (Q[i])) with q = q , while all polynomial identities over arbitrary characteristic0 fields F hold simultaneously on the algebraic norm-1 group. Every unit-norm p, q obeys the
+Cayley–Hamilton law q + q −1 = 2 tr2 (q) I2 and trace-skein identity
 tr2 (pq) + tr2 (pq −1 ) = 2 tr2 (p) tr2 (q).
+
 (11)
+
 Lean
 verifies
 the
@@ -730,11 +744,11 @@ Wα,β (a) := tr2 a−1
 
 
 split
+tr2 αa1 a−1
 Wα,β
 (a) := tr2 βa2 a−1
-tr2 αa1 a−1
-4
 3
+4
 −1 −1 
 rev
 Wα,β
@@ -844,15 +858,16 @@ split
 rev are immediate from
 tr2 (βa2 a4 αa1 a3 ) = Wβ,α (r(a)); the identities for Wα,β
 and Wα,β
-−1
+7
+
+−1
 r(a) = (a2 a−1
 4 , a1 a3 ). Extended gauge invariance of all three follows from Theorem 2.3(iii)
 (explicitly, Ox acts on Wα,β by conjugation x−1 (· · · )x inside tr2 , while Ey cancels yy −1 adjacently between a2 and a−1
 4 ). Substituting p = βu and q = αv into (11) yields (18).
-Whereas Theorems 2.2–2.4 hold for arbitrary compact Lie groups G, the trace-skein closure (18) is strictly specific to SU(2):
-7
 
-Theorem 3.3 (All-N ≥ 3 SU(N ) trace-skein obstruction). For every integer N ≥
+Whereas Theorems 2.2–2.4 hold for arbitrary compact Lie groups G, the trace-skein closure (18) is strictly specific to SU(2):
+Theorem 3.3 (All-N ≥ 3 SU(N ) trace-skein obstruction). For every integer N ≥
 2, let trN (M ) := N1 Tr(M ) and consider the diagonal orthogonal matrix P = Q =
 diag(−1, −1, 1, . . . , 1) ∈ SO(N ) ⊂ SU(N ) (realized as a four-edge configuration a =
 (P, P, IN , IN ) with α = β = IN ). Then trN (P Q) = trN (P Q−1 ) = 1 and trN (P ) = trN (Q) =
@@ -891,10 +906,10 @@ P † P = IN , P 2 = P P −1 = IN , and Tr(P ) = N − 4. Direct algebra yields
 2(N 2 − N 2 + 8N − 16)/N 2 = 16(N − 2)/N 2 , which vanishes if and only if N = 2.
 Theorem 3.4 (Strict extended-gauge breaking of the cross-paired two-petal observable). For
 cross (a) = tr (a−1 βa )tr (a−1 αa ) is ordinaryall α, β ∈ SU(2), the cross-paired observable Wα,β
-2 3
+1
 2
 2 4
-1
+2 3
 cross
 cross
 4
@@ -985,7 +1000,9 @@ let Lj,k denote the right-invariant vector field generated by left multiplicatio
 (2)
 (2)
 Similarly, let D1,l , D2,m act by right multiplication on (u, v) ∈ SU(2)2 .
-Theorem 4.1 (SO(3) adjoint representation and kernel). For every g = (q0 , q1 , q2 , q3 ) ∈ SU(2),
+8
+
+Theorem 4.1 (SO(3) adjoint representation and kernel). For every g = (q0 , q1 , q2 , q3 ) ∈ SU(2),
 P
 the adjoint action gXk g −1 = 3l=1 R(g)lk Xl is given explicitly by
 q02 + q12 − q22 − q32
@@ -993,11 +1010,7 @@ q02 + q12 − q22 − q32
 2(q1 q3 − q0 q2 )
 
 
-2
-2
-2
-2
-q0 − q1 + q2 − q3
+q02 − q12 + q22 − q32
 2(q2 q3 + q0 q1 )  .
 R(g) =  2(q1 q2 − q0 q3 )
 2(q1 q3 + q0 q2 )
@@ -1007,11 +1020,9 @@ q02 − q12 − q22 + q32
 
 
 
-8
-
 (22)
 
-The map R : SU(2) → SO(3) satisfies R(g)T R(g) = I3 , det R(g) = 1, R(gh) = R(g)R(h), and
+The map R : SU(2) → SO(3) satisfies R(g)T R(g) = I3 , det R(g) = 1, R(gh) = R(g)R(h), and
 ker R = {+I2 , −I2 }.
 Proof. Matrix/quaternion expansion confirms gXk g −1 = l R(g)lk Xl , orthogonality, and multiplicativity (Lean adjoint_SO3_action_and_orthogonality). If R(g) = I3 , then adding pairs
 of diagonal entries with ∥q∥2 = 1 yields q12 = q22 = q32 = 0, hence q1 = q2 = q3 = 0 and q02 = 1,
@@ -1022,7 +1033,6 @@ Theorem 4.2 (Infinitesimal extended-gauge kernel and exact SO(3) pushforward acr
 Define the half-action generators Ok := D1,k + D3,k and Ek := D2,k + D4,k on SU(2)4 .
 ∼ S 3 is connected, a C 1 function f : SU(2)4 →
 (i) Lie-algebra characterization: Since SU(2) =
-
 C is extended-gauge-invariant if and only if Ok f = 0 and Ek f = 0 for all k ∈ {1, 2, 3}
 (equivalently D1,k f = −D3,k f and D2,k f = −D4,k f ).
 (ii) First-order adjoint-twist pushforward: For every f¯ ∈ C 1 (SU(2)2 ) and f = f¯ ◦ r,
@@ -1035,16 +1045,15 @@ l=1
 3
 X
 
-R(a4 )lk (D1,l f¯)(r(a)),
 (2)
+R(a4 )lk (D1,l f¯)(r(a)),
 
 (23)
 
+(2)
 R(a3 )lk (D2,l f¯)(r(a)).
 
 (24)
-
-(2)
 
 l=1
 
@@ -1052,15 +1061,11 @@ l=1
 R(g)T R(g) = I3 cancels the gauge rotation in every single-edge Laplacian:
 3
 X
+k=1
 
 2
 D2,k
 (f¯◦r) =
-
-k=1
-
-3
-X
 
 3
 X
@@ -1071,11 +1076,13 @@ D4,k
 
 k=1
 
+3
+X
+k=1
+
 2
 D1,k
 (f¯◦r) =
-
-k=1
 
 3
 X
@@ -1091,35 +1098,60 @@ On Wα,β , every single-edge Laplacian evaluates identically to − 43 Wα,β (
 (25)
 
 d
-Proof. (i) Along any one-parameter curve t 7→ Oexp(tXk ) (a), dt
 f (Oexp(tXk ) a) =
-(Ok f )(Oexp(tXk ) a); connectedness of SU(2) implies that Ok f ≡ 0 (∀k) is equivalent to Ox invariance (∀x), and identically for Ek and Ey . (ii) For f = f¯ ◦ r, differentiating u(t) =
-tXk a−1 ) = u exp(t Ad(a )X ) at t = 0 yields (23), and differentia2 etXk a−1
+Proof. (i) Along any one-parameter curve t 7→ Oexp(tXk ) (a), dt
+(Ok f )(Oexp(tXk ) a); connectedness of SU(2) implies that Ok f ≡ 0 (∀k) is equivalent to
+Ox -invariance (∀x), and identically for Ek and Ey . (ii) For f = f¯ ◦ r, differentiating
+tXk a−1 ) = u exp(t Ad(a )X ) at t = 0 yields (23),
+u(t) = a2 etXk a−1
 = (a2 a−1
 4
 k
 4
 4 ) · (a4 e
 4
-−1
-tX
-ating v(t) = a1 e k a3 = v exp(t Ad(a3 )Xk ) yields (24). (iii) Applying (23) twice at fixed
+and differentiating v(t) = a1 etXk a−1
+=
+v
+exp(t
+Ad(a
+)X
+)
+yields
+(24). (iii) Applying (23)
+3
+k
+3
+P
 P
 P
 (2) (2) ¯
-(2) 2 ¯
-2 f = P
-¯
-a4 gives k D2,k
-k,l,m R(a4 )lk R(a4 )mk (D1,l D1,m f ) ◦ r =
-l ((D1,l ) f ) ◦ r = (∆u f ) ◦ r.
+(2)
+2
+twice at fixed a4 gives k D2,k f = k,l,m R(a4 )lk R(a4 )mk (D1,l D1,m f ) ◦ r = l ((D1,l )2 f¯) ◦
+2 f , note that along the one-parameter flow a (t) = a etXk ,
+r = (∆u f¯) ◦ r. For D4,k
+4
+4
+tX
+−1
+k
+u(t) = a2 (a4 e )
+= u exp(−t Ad(a4 )Xk ), where the generator Ad(a4 )Xk is constant in
+t (equivalently D4,k (R(a4 )lk ) = 0 because Ad(etXk )Xk = Xk ); hence differentiating twice
+P
+2 f =
+at t = 0 produces no derivative on R(a4 ) and summing over k again yields k D4,k
 P
 3
 3
+2 , D 2 ). For W
 2
-For Wα,β ,
-k Xk = − 4 I2 gives − 4 Wα,β (Lean right_generator_adjoint_pushforward,
-single_edge_laplacian_gauge_invariant).
+(∆u f¯) ◦ r (and identically for D1,k
+α,β ,
+k Xk = − 4 I2 gives − 4 Wα,β (Lean
+3,k
+right_generator_adjoint_pushforward, single_edge_laplacian_gauge_invariant).
 
 In contrast to the single-edge Laplacians, the mixed cross-edge operator 3k=1 D1,k D2,k mixes
 the two independent gauge coordinates a3 and a4 , creating a gauge-dependent SO(3) twist
@@ -1127,7 +1159,9 @@ controlled by h := a3 a−1
 4 :
 P
 
-Theorem 4.3 (Dual representation of the bare mixed edge operator and center-slice dichotomy).
+9
+
+Theorem 4.3 (Dual representation of the bare mixed edge operator and center-slice dichotomy).
 P
 (2) (2)
 Let M12 := 3k=1 D2,k D1,k be the two-coordinate crossing Ward operator on SU(2)2 .
@@ -1168,25 +1202,23 @@ R(a3 a−1
 D1,k D2,k Wα,β (a) = Wα,β (a) − Wα,β
 4 )ml D2,m D1,l Wβ,α (r(a)).
 4
-k=1
 l,m=1
+k=1
 3
 X
 
 (27)
 
-9
-
-(iii) On the two-coordinate Ward chart, Fierz contraction (21) and the SU(2) trace-skein law (18)
+(iii) On the two-coordinate Ward chart, Fierz contraction (21) and the SU(2) trace-skein law (18)
 yield the exact single-trace Ward closure (matching [4]):
 1
-1
 1 rev
+1
 (2) 
 split
+(a).
 M12 Wβ,α (r(a)) = Wα,β (a) − Wα,β
 (a) = − Wα,β (a) − Wα,β
-(a).
 4
 4
 2
@@ -1208,18 +1240,56 @@ Proof. Combining (23) and (24) (noting D1,k acts only on a1 and commutes with
 P
 −1
 T
-R(a4 )) yields
 On
+R(a4 )) yields
 k R(a3 )mk R(a4 )lk = (R(a3 )R(a4 ) )ml = R(a3 a4 )ml , proving (26).
 −1
-−1
-Wα,β (a) = tr2 (a3 βa2 a4 αa1 ), D1,k D2,k inserts Xk immediately to the right of a2
-P
+αa
+),
+D
+D
+inserts
+X
+immediately
+to
+the
+right
+of
+a2
+βa
+a
+Wα,β (a) = tr2 (a−1
+1
+2
+1,k
+2,k
+k
+4
+3 P
 −1
 −1
 1
-cross by (21), estaband a1 , producing
-k tr2 ((a3 βa2 )Xk (a4 αa1 )Xk ) = 4 Wα,β − Wα,β
+cross by (21), estabαa
+)X
+)
+=
+βa
+)X
+(a
+tr
+((a
+and a1 , producing
+W
+−
+W
+1
+2
+k
+k 4
+k 2
+3
+α,β
+4 α,β
 (2)
 
 1
@@ -1227,8 +1297,10 @@ split =
 lishing (27).
 Similarly, M12 Wβ,α (u, v) =
 k tr2 ((βu)Xk (αv)Xk ) = 4 W − W
+1
+1
 The center-slice equality follows from Theorem 4.1.
-All iden− 41 W − 21 W rev .
+All iden− 4 W − 2 W rev .
 tities are machine-checked in Lean (mixed_bare_operator_fierz_and_adjoint_twist,
 mixed_diagonal_slice_and_left_generator_descent).
 
@@ -1267,9 +1339,8 @@ tr
 2
 k
 k
-α,β
 k
-4
+4 α,β
 mixed_diagonal_slice_and_left_generator_descent).
 
 5
@@ -1278,9 +1349,10 @@ mixed_diagonal_slice_and_left_generator_descent).
 
 Every polynomial in the quaternion coordinates q = (q0 , q1 , q2 , q3 ) ∈ S 3 ∼
 = SU(2) has an exact
-3
-rational S Haar integral given by the Beta-function moment formula: IH (q0e0 q1e1 q2e2 q3e3 ) = 0
-whenever any ei is odd, and for even exponents (2a, 2b, 2c, 2d) with s = a + b + c + d,
+rational S 3 Haar integral given by the Beta-function moment formula: IH (q0e0 q1e1 q2e2 q3e3 ) = 0
+10
+
+whenever any ei is odd, and for even exponents (2a, 2b, 2c, 2d) with s = a + b + c + d,
 IH q02a q12b q22c q32d =
 
 
@@ -1304,11 +1376,10 @@ IH
 1 X
 f (q).
 24 q∈2T
-10
 
 (31)
 
-≤5
+≤5
 Then IH
 (P ) = SU(2) P (q) dµH (q) identically for every polynomial P (q0 , q1 , q2 , q3 ) of total degree
 
@@ -1318,32 +1389,20 @@ Then IH
 
 R
 
-≤5 6
-IH
-(q0 ) =
-
 3
 6
+5
+1
+≤5 6
 = ,
+IH (q06 ) = ,
+IH
+(q0 ) − IH (q06 ) = + ̸= 0.
+(32)
 32
 64
-
-IH (q06 ) =
-
-5
-,
 64
-
-≤5 6
-IH
-(q0 ) − IH (q06 ) = +
-
-1
-̸= 0.
 64
-
-(32)
-
 Proof. Sign-flip and coordinate-permutation symmetries of 2T annihilate every monomial with
 an odd exponent and make all coordinate permutations equal. On the remaining even monomials
 ≤5 4
@@ -1366,14 +1425,18 @@ IH
 24
 ≤5 6
 3
-all 126 monomials audited in SymPy Suite 5). At degree 6, IH
-(q0 ) = 2+16/64
 = 32
 while (30)
+all 126 monomials audited in SymPy Suite 5). At degree 6, IH
+(q0 ) = 2+16/64
 24
 5·3·1
 5
 gives 23 ·4! = 64 .
+≤5 6
+IH
+(q0 ) =
+
 ≤5
 Applying IH
 yields a striking two-way annihilation law for the bare mixed edge operator
@@ -1393,18 +1456,25 @@ A, B
 ∈
 Quat(F ),
 R
-1
+−1 B) dµ (z) = 1 tr (AB). Consequently, for every a ∈ SU(2)4 ,
+tr
+(Az)
+tr
+(z
+2
+2
+2
+H
+SU(2)
 4
-−1
-SU(2) tr2 (Az) tr2 (z B) dµH (z) = 4 tr2 (AB). Consequently, for every a ∈ SU(2) ,
 cross
 Πext Wα,β
 (a) =
 
 
 
-1 (2)
 1
+1 (2)
 Wα,β (a) = Wβ,α (r(a)).
 4
 4
@@ -1412,10 +1482,10 @@ Wα,β (a) = Wβ,α (r(a)).
 (33)
 
 (iii) Two-way bare-mixed orbit annihilation: For every f¯ ∈ C 2 (SU(2)2 ),
+Πext
+
 3
 X
-
-Πext
 
 D1,k D2,k (f¯ ◦ r)
 
@@ -1431,12 +1501,12 @@ In particular, on Wα,β , (34) holds simultaneously via (a) averaging R(a3 a−
 4 ) to 0
 1
 cross ) = 1 W
-in (27) and (b) cancelling Πext ( 41 Wα,β − Wα,β
 −
 W
 =
 0
 via (33).
+in (27) and (b) cancelling Πext ( 41 Wα,β − Wα,β
 4 α,β
 4 α,β
 P
@@ -1480,9 +1550,8 @@ h = a3 a−1
 is replaced by a3 xy −1 a−1
 4
 4 , whose Haar distribution over (x, y) ∈ SU(2) is µH ;
-2
 integrating
-(26) against dµH (h) annihilates every entry by (i). Finally, the exact L (SU(2)2 )
+(26) against dµH (h) annihilates every entry by (i). Finally, the exact L2 (SU(2)2 )
 R
 1
 1
@@ -1490,12 +1559,79 @@ R
 3
 pairing tr2 (uv −1 )[− 41 tr2 (uv)− 12 tr2 (uv −1 )] dµ⊗2
 H = − 4 (− 8 )− 2 ( 4 ) = − 32 (SymPy Suite 5).
+11
+
+2
+
+2.0
+
+16/9
+
+B. SO(3) Adjoint-Twist & Orbit Vanishing (Thms 4.3, 5.2)
+Operator value on fixed quotient (u, v)
+
+Trace-skein defect ΔN = 16(NN2− 2)
+
+A. Exact SU(N) Trace-Skein Obstruction (Thm 3.3)
+48/25
+3/2
+
+1.5
+
+32/25
+
+1.0
+0.5
+0.0
+
+0
+(exact)
+
+2
+
+3
+
+4
+
+k
+
+Ward operator M12W (2)(r(a)) (on-slice)
+Orbit average Πext(∑D1, kD2, kW) = 0
+k
+
+−0.1
+−0.2
+
+Center h = ±I
+
+−0.3
+−0.4
+
+5 6 7 8 9 10 11 12
+Special unitary rank N in SU(N)
+
+Bare mixed ∑D1, kD2, kW (gauge-twisted)
+
+0.0
+
+0.00
+
+0.25 0.50 0.75 1.00 1.25 1.50 1.75
+Relative gauge rotation θ/π along h(θ) = exp(−θX3)
+
+2.00
+
+Figure 2: Panel A: Exact SU(N ) trace-skein obstruction defect ∆N = 16(N − 2)/N 2 from
+Theorem 3.3, vanishing uniquely at N = 2 and strictly positive for all N ≥ 3. Panel B: GaugeP
+angle dependence of the bare mixed edge operator k D1,k D2,k WI,I along h(θ) = exp(−θX3 ) at
+fixed quotient (u, v) = (( 35 , 54 , 0, 0), ( 12 , 12 , 12 , 12 )); it matches the Ward operator M12 W (2) (r(a)) at
+the center h = ±I (θ ∈ {0, 2π}) while averaging to 0 over the extended-gauge orbit.
 Finally, we determine the complete representation-theoretic structure of L2ext (SU(2)4 ) and
 the exact action of Πext on two-petal character products and Yang–Mills heat kernels. For
 n ∈ N, let Vn/2 be the (n + 1)-dimensional irreducible spin-n/2 representation of SU(2) with
 character χn (g) = Un (tr2 (g)) (Chebyshev polynomial of the second kind) and Casimir eigenvalue
-.
 cn = n(n+2)
+.
 4
 Theorem 5.3 (Peter–Weyl spin-locking and two-petal character orbit projection). (i)
 Spin-locking selection rule: In the Peter–Weyl decomposition of L2 (SU(2)4 ), the extendedgauge-invariant subspace L2ext (SU(2)4 ) consists precisely of the pairwise spin-locked sectors
@@ -1519,77 +1655,10 @@ span Dab
 (a2 a−1
 4 ) Dcd (a1 a3 ) = L SU(2) .
 
-jo ,je ∈ 21 N
-
-11
-
 (35)
 
-2
+jo ,je ∈ 21 N
 
-2.0
-
-16/9
-
-48/25
-3/2
-
-1.5
-
-32/25
-
-1.0
-0.5
-0.0
-
-0
-(exact)
-
-2
-
-3
-
-4
-
-B. SO(3) Adjoint-Twist & Orbit Vanishing (Thms 3.8–4.5)
-Operator value on fixed quotient (u, v)
-
-Trace-skein defect ΔN = 16(NN2− 2)
-
-A. Exact SU(N) Trace-Skein Obstruction (Thm 2.9)
-
-k
-
-Ward operator M12W (2)(r(a)) (on-slice)
-Orbit average Πext(∑D1, kD2, kW) = 0
-k
-
-−0.1
-−0.2
-−0.3
-−0.4
-
-5 6 7 8 9 10 11 12
-Special unitary rank N in SU(N)
-
-Bare mixed ∑D1, kD2, kW (gauge-twisted)
-
-0.0
-
-0.00
-
-Center h = ±I
-
-0.25 0.50 0.75 1.00 1.25 1.50 1.75
-Relative gauge rotation θ/π along h(θ) = exp(−θX3)
-
-2.00
-
-Figure 2: Panel A: Exact SU(N ) trace-skein obstruction defect ∆N = 16(N − 2)/N 2 from
-Theorem 3.3, vanishing uniquely at N = 2 and strictly positive for all N ≥ 3. Panel B: GaugeP
-angle dependence of the bare mixed edge operator k D1,k D2,k WI,I along h(θ) = exp(−θX3 ) at
-fixed quotient (u, v) = (( 35 , 54 , 0, 0), ( 12 , 12 , 12 , 12 )); it matches the Ward operator M12 W (2) (r(a)) at
-the center h = ±I (θ ∈ {0, 2π}) while averaging to 0 over the extended-gauge orbit.
 In particular, at equal spin j = n/2 on all four edges, dim InvSU(2) (Vj⊗4 ) = 2j + 1 = n + 1
 under ordinary vertex gauge symmetry, whereas dim InvSU(2)2 (Vj⊗4 ) = 1 under extended
 gauge symmetry.
@@ -1625,42 +1694,22 @@ producing matrix entries of a1 a−1
 L
 P
 2j
-⊗4
-SU(2)
+⊗4 SU(2)
 SU(2) = 2j + 1. (ii) Under O E
-Vj ⊗ Vj ∼
+∼
+Vj ⊗ Vj = k=0 Vk , so dim(Vj )
 = 2j
-= k=0 Vk , so dim(Vj )
 x y
 k=0 dim(Vk ⊗ Vk )
 −1
-αa
-,
-the
-orbit
-integral
-reduces
-by
-right-invariance
-of
-µH
-βa
-,
-B
-=
-a
-with z = yx−1 , A = a−1
-1
-2
-4
-3
+−1
+−1
+with z = yx , A = a3 βa2 , B = a4 αa1 , the orbit integral reduces by right-invariance of µH
 R
 P
 n/2
 n/2
-−1
-−1
-to SU(2) χn (Az) χm (z B) dµH (z). Writing χn (Az) = p,q Dpq (A)Dqp (z) and χm (z B) =
+to SU(2) χn (Az) χm (z −1 B) dµH (z). Writing χn (Az) = p,q Dpq (A)Dqp (z) and χm (z −1 B) =
 R
 m/2
 m/2
@@ -1677,7 +1726,9 @@ n+1 δqs δpr gives n+1
 
 P
 
-additionally proved purely algebraically in Lean (haarDeg5_character_convolution_012) via
+12
+
+additionally proved purely algebraically in Lean (haarDeg5_character_convolution_012) via
 the quartic isotropic law haarDeg5_quartic_isotropic, and verified symbolically for all 25
 pairs 0 ≤ n, m ≤ 4 (degree ≤ 8) in SymPy Suite 6.
 Corollary 5.4 (Two-petal heat-kernel orbit collapse and alternating area annihilation). Let
@@ -1705,21 +1756,18 @@ of summed area t1 + t2 :
 
 
 
-12
-
 (37)
 
-(ii) For every extended-gauge-invariant observable F = F̄ ◦ r ∈ L1 (SU(2)4 ),
+(ii) For every extended-gauge-invariant observable F = F̄ ◦ r ∈ L1 (SU(2)4 ),
 Eρt1 ,t2 [F ] =
 
 Z
 SU(2)2
 
-(∂t1 − ∂t2 ) Eρt1 ,t2 [F ] = 0. (38)
-
 F̄ (u, v) pt1 +t2 (βuαv) dµH (u) dµH (v),
 3
 
+(∂t1 − ∂t2 ) Eρt1 ,t2 [F ] = 0. (38)
 3
 
 split
@@ -1734,13 +1782,13 @@ Proof. For t1 , t2 > 0, the heat-kernel series converge absolutely and uniformly
 grows quadratically. Interchanging Πext with summation and
 4
 applying (36) gives
-∞
-X
-
 Πext ρt1 ,t2 (a) =
 
 
 =
+
+∞
+X
 
 (n + 1)(m + 1)e−cn t1 −cm t2
 
@@ -1757,8 +1805,8 @@ n+1
 n=0
 
 By self-adjointness of Πext and Πext F = F , Eρt1 ,t2 [F ] = ⟨F, ρt1 ,t2 ⟩ = ⟨F, Πext ρt1 ,t2 ⟩, which
-0. The closed-form
 depends on (t1 , t2 ) solely through t1 + t2 , forcing (∂t1 − ∂t2 )Eρt1 ,t2 [F ] =
+0. The closed-form
 R
 expectations
 follow
@@ -1792,9 +1840,9 @@ e
 tr
 (X)tr
 (X
+2
+2
 1
-2
-2
 T
 H
 H
@@ -1808,11 +1856,17 @@ P
 −κ 3k=1 E[D1,k D2,k F ] with normalization factor κ = 2 (reflecting tr2 (Xa Xb ) = − 14 δab versus
 the unit-norm Killing inner product ⟨Xa , Xb ⟩ = 21 δab , as verified on the nested figure-eight benchmark in [4]). Corollary 5.4 gives an exact geometric explanation of why a two-petal density ρt1 ,t2
 cannot support a nonzero alternating area variation on extended-gauge-invariant observables:
-its projection Πext ρt1 ,t2 = pt1 +t2 (βuαv) depends only on the summed area t1 + t2 . Generating
-a genuine alternating area variation strictly requires four distinct faces coupled to the exterior
-arcs α, β beyond the local two-petal reduction.
+its projection Πext ρt1 ,t2 = pt1 +t2 (βuαv) depends only on the summed area t1 + t2 . Moreover,
+P
+Theorem 5.2(iii) (Πext ( k D1,k D2,k W ) = 0) does not contradict the four-face Makeenko–Migdal
+identity: the true four-face Yang–Mills density is only ordinary-vertex-gauge-invariant (Vx ), not
+P
+extended-gauge-invariant, so its pairing with k D1,k D2,k W does not factor through Πext . Generating a genuine alternating area variation strictly requires four distinct faces coupled to the
+exterior arcs α, β beyond the local two-petal reduction.
 
-6
+13
+
+6
 
 Exact Rational Witnesses, Lean 4.36.0 Architecture, and
 Zero-Float Audit
@@ -1855,19 +1909,21 @@ a⋆4 =
 
 ,
 
-with exterior arcs α⋆ = ( 35 , 0, 54 , 0), β ⋆ = ( 12 , − 12 , 12 , − 12 ) and gauge parameters x⋆ =
-12 5
-(0, 53 , 45 , 0), y ⋆ = ( 13
-, 13 , 0, 0). Table 3 summarizes all six certified witness suites reproduced
-in data/exact_verification_report.json.
-Reproducibility and public repository. All source artifacts are released under the MIT
-license at https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2 (release
-tag v1.0.0, with automated GitHub Actions CI verifying both Lean 4.36.0 and Python/pytest
-on main and release tags):
-
-13
-
-Table 3: Summary of exact rational and symbolic certificates across all six verification suites
+with exterior arcs α⋆ = ( 35 , 0, 54 , 0), β ⋆ = ( 12 , − 21 , 12 , − 21 ) and gauge parameters x⋆ = (0, 35 , 45 , 0),
+5
+y ⋆ = ( 12
+13 , 13 , 0, 0). For the non-diagonal SU(3) check in Witness W2, we take the rational rotation matrices P3 = diag(R3/5,4/5 , 1) and Q3 = diag(1, R5/13,12/13 ) ∈ SO(3) ⊂ SU(3) (where
+
+−1
+11
+23
+158
+Rc,s = sc −s
+c ), giving tr3 (P3 ) = 15 , tr3 (Q3 ) = 39 , tr3 (P3 Q3 ) + tr3 (P3 Q3 ) = 195 , and ex32
+act skein defect − 585
+̸= 0. Table 3 summarizes all six certified witness suites reproduced in
+data/exact_verification_report.json.
+Table 3: Summary of exact rational and symbolic certificates across all six verification suites
 (zero floating-point operations; all Lean witnesses verified with zero native_decide).
 Witness
 
@@ -1926,36 +1982,37 @@ N = 5 : 25
 32
 − 585
 79
-; odd defect
 Base & Vx⋆ : 130
-8559
+; odd defect
 219
-− 16250 ; even defect − 1690
+8559
+; even defect − 1690
+− 16250
 1117
 Bare = twisted = − 2600 ;
-511
 199
-M12 = − 1560
+511
 ; gap = − 1950
 ;
+M12 = − 1560
 ∆j W = − 1389
 2600
 126/126 monomials (deg ≤ 5);
 1
-;
 deg 6 gap + 64
+;
 3
 rev
-vs. 0
 ⟨W , M12 W ⟩ = − 32
+vs. 0
 δnm
 Exact n+1 χn (AB) for 25 pairs
 (0 ≤ n, m ≤ 4); (∂t1 − ∂t2 )E = 0
 
 Lean witness_W1_orbit_and_skein +
 986
-=
 SymPy Suite 1 (W + W rev = 975
+=
 split
 2W
 )
@@ -1977,6 +2034,10 @@ Lean haarDeg5_matches_S3_moments
 Lean (n, m ≤ 2) + SymPy Suite 6
 (n, m ≤ 4, up to degree 8)
 
+Reproducibility and public repository. All source artifacts are released under the MIT
+license at https://github.com/lluiseriksson/su2-crossing-extended-gauge-v2 (release
+tag v1.0.1, with automated GitHub Actions CI verifying both Lean 4.36.0 and Python/pytest
+on main and release tags):
 • lean/SU2CrossingExtendedGauge.lean and lean/AuditAxioms.lean: standalone zeroMathlib Lean 4.36.0 formalization (importing only Init.Grind.Ring), compiled with lean
 -DwarningAsError=true, containing 44 audited public theorems, zero sorry, zero warnings, zero native_decide, and axioms strictly within [propext, Classical.choice,
 Quot.sound].
@@ -1985,7 +2046,9 @@ and data/exact_verification_report.json: AST zero-float audit (0 violations acro
 3 source/test files), all 6 exact rational/symbolic suites, and 7/7 passing pytest -W error
 checks.
 
-7
+14
+
+7
 
 Conclusion
 
@@ -2008,9 +2071,7 @@ Table 4 maps every major theorem of the paper to its exact audited Lean declarat
 lean/AuditAxioms.lean.
 Listing 1: Verbatim core definitions from lean/SU2CrossingExtendedGauge.lean (Lean 4.36.0,
 zero Mathlib).
-14
-
-class Grp (G : Type) where
+class Grp (G : Type) where
 mul : G → G → G; one : G; inv : G → G
 mul_assoc : ∀ a b c : G, mul (mul a b) c = mul a (mul b c)
 one_mul : ∀ a : G, mul one a = a; mul_one : ∀ a : G, mul a one = a
@@ -2025,42 +2086,59 @@ even_inv : ∀ (a : Config G) (y : G), f (evenAction y a) = f a
 def quotientR (a : Config G) : G × G := (a 1 ⋆ (a 3)−1 , a 0 ⋆ (a 2)−1 )
 def sectionS (p : G × G) : Config G := mk4 p.2 p.1 1 1
 def psiSplit (a : Config G) : (G × G) × (G × G) := (quotientR a, (a 3, a 2))
+structure Quat (F : Type) where q0 : F; q1 : F; q2 : F; q3 : F
+structure SU2 (F : Type) [Field F] [IsCharP F 0] where val : Quat F; unit : val.normSq = 1
+def pauliX : Fin 3 → Quat F -- X_1=(0,1/2,0,0), X_2=(0,0,1/2,0), X_3=(0,0,0,1/2)
+def adMat (g : Quat F) : Fin 3 → Fin 3 → F -- explicit 3x3 SO(3) adjoint rotation R(g)
+def derivRightW4 (α β : SU2 F) (a : Config (SU2 F)) (j : Fin 4) (k : Fin 3) : F -- algebraic edge
+insertion D_{j,k} W
+def bareMixedW4 (α β : SU2 F) (a : Config (SU2 F)) : F :=
+derivMixed12W4 α β a 0 0 + derivMixed12W4 α β a 1 1 + derivMixed12W4 α β a 2 2
 def haarDeg5 (f : Quat F → F) : F := (1 / 24 : F) * sumList (bt24.map f)
+def chi012 : Fin 3 → Quat F → F -- χ_0(q)=1, χ_1(q)=2 q_0, χ_2(q)=4 q_0^2 - 1
 
-Table 4: Exact theorem-to-declaration map for lean/SU2CrossingExtendedGauge.lean (44
-audited declarations in AuditAxioms.lean; every theorem depends strictly on a subset of
-[propext, Classical.choice, Quot.sound]).
+References
+[1] Bruce K. Driver, Franck Gabriel, Brian C. Hall, and Todd Kemp. The Makeenko–Migdal
+equation for Yang–Mills theory on compact surfaces. Communications in Mathematical
+Physics, 352(3):967–978, 2017.
+[2] Bruce K. Driver, Brian C. Hall, and Todd Kemp. Three proofs of the Makeenko–Migdal
+equation for Yang–Mills theory on the plane. Communications in Mathematical Physics,
+351(2):741–774, 2017.
+
+15
+
+Table 4: Exact theorem-to-declaration map for lean/SU2CrossingExtendedGauge.lean (all 44
+audited declarations in AuditAxioms.lean listed explicitly; every theorem depends strictly on
+a subset of [propext, Classical.choice, Quot.sound]).
 Paper Result
 
-Audited Lean Declaration(s)
+Audited Lean Declarations (Count = 44)
 
-Thm 2.2 (Half-actions,
-commutation, freeness)
+Axioms
 
+Sec. 2 group lemmas
+Thm 2.2 (Half-actions, freeness)
+
+grp_inv_one, grp_inv_inv, grp_mul_inv_rev (3)
 oddAction_laws, evenAction_laws,
-propext (or none)
 oddAction_evenAction_commute,
 vertexAction_eq_even_odd,
 extendedGaugeInvariant_implies_vertex,
-extendedAction_free
-propext (or none)
+extendedAction_free (6)
 quotientR_extendedGaugeInvariant,
 quotientR_section_and_canonical,
-orbit_fiber_iff,
-universal_factorization_iff,
+orbit_fiber_iff, universal_factorization_iff,
 descended_unique,
-psiSplit_bijection_and_equivariance
-quat_toMat2_hom,
-Standard ⊆ {p,C,Q}
-quat_ring_and_trace_cyclicity,
-su2_cayley_hamilton_and_skein
-Standard ⊆ {p,C,Q}
+psiSplit_bijection_and_equivariance (6)
+quat_toMat2_hom, quat_ring_and_trace_cyclicity,
+su2_cayley_hamilton_and_skein (3)
 fourEdge_to_twoEdge_complete_reduction,
-wilson4/Split/Rev_extendedGaugeInvariant,
+wilson4_extendedGaugeInvariant,
+wilsonSplit_extendedGaugeInvariant,
+wilsonRev_extendedGaugeInvariant,
 fourEdge_su2_trace_skein_identity,
 suN_trace_skein_obstruction_all_N,
-wilsonCross_vertexInvariant
-Standard ⊆ {p,C,Q}
+wilsonCross_vertexInvariant (7)
 pauli_lie_orthogonality_and_casimir,
 su2_fierz_identity,
 adjoint_SO3_action_and_orthogonality,
@@ -2070,48 +2148,47 @@ right_generator_adjoint_pushforward,
 single_edge_laplacian_gauge_invariant,
 mixed_bare_operator_fierz_and_adjoint_twist,
 mixed_diagonal_slice_and_left_generator_descent
+(9)
 haarDeg5_matches_S3_moments,
-Standard ⊆ {p,C,Q}
 haarDeg5_right_invariant_bilinear,
 haarDeg5_adjoint_SO3_average_zero,
 haarDeg5_weingarten_and_piExt_wilsonCross,
 piExt_annihilates_bare_mixed_operator,
 haarDeg5_quartic_isotropic,
-haarDeg5_character_convolution_012
+haarDeg5_character_convolution_012 (7)
 witness_W1_orbit_and_skein,
-Standard ⊆ {p,C,Q}
 witness_W3_cross_breaks_extended,
-witness_W4_off_slice_adjoint_twist
+witness_W4_off_slice_adjoint_twist (3)
 
-Thm 2.3 (Quotient, fibers,
-factorization, Ψ)
+None
+propext, Quot.sound
+
+Thm 2.3 (Quotient, fibers, Ψ)
 
 Sec. 3 (Quat ∼
-= Mat2 , cyclicity,
-Cayley–Hamilton)
-Thms 3.2–3.4 (Trichotomy, SU(2)
-skein, all-N ≥ 3 defect)
+= Mat2 , skein)
+Thms 3.2–3.4 (Trichotomy,
+all-N ≥ 3)
 
-Thms 4.1–4.4 (Pauli/Fierz, SO(3)
-lift, Laplacian, mixed dual, left ops)
+Thms 4.1–4.4 (Pauli/Fierz,
+SO(3) lift, mixed dual)
 
 Thms 5.1–5.3 (24-cell 5-design,
-Weingarten, Πext zero, χ0,1,2 )
+Πext , χ0,1,2 )
 
-Sec. 6 (Exact rational witnesses
-W1, W3, W4)
+Sec. 6 (Witnesses W1, W3, W4)
 
-Axioms
+⊆ {p,Q}
 
-References
-[1] Bruce K. Driver, Franck Gabriel, Brian C. Hall, and Todd Kemp. The Makeenko–Migdal
-equation for Yang–Mills theory on compact surfaces. Communications in Mathematical
-Physics, 352(3):967–978, 2017.
-15
+⊆ {p,C,Q}
+⊆ {p,C,Q}
 
-[2] Bruce K. Driver, Brian C. Hall, and Todd Kemp. Three proofs of the Makeenko–Migdal
-equation for Yang–Mills theory on the plane. Communications in Mathematical Physics,
-351(2):741–774, 2017.
+⊆ {p,C,Q}
+
+⊆ {p,C,Q}
+
+⊆ {p,C,Q}
+
 [3] Lluis Eriksson. Machine-checked extended gauge invariance at an SU(2) crossing: Fouredge Wilson holonomy, Haar-preserving quotient coordinates, and reduction to the Ward
 chart (version 1). AIRR.SCIENCE Record ARR-2026-0JTZHGRV1C8G98TM, 2026. https:
 //airr.science/papers/ARR-2026-0JTZHGRV1C8G98TM/.
@@ -2126,7 +2203,9 @@ crossing terms. AIRR.SCIENCE Record ARR-2026-7C7E7PRA1Y8MNAWK, 2026. https:
 One-parameter Pauli subgroups, exact polynomial Haar algebra, Casimir spectrum, and
 ordered two-generator transfer. AIRR.SCIENCE Record ARR-2026-2FKPJ10YES8A0TWE,
 2026. https://airr.science/papers/ARR-2026-2FKPJ10YES8A0TWE/.
-[7] Lluis Eriksson. Machine-checked positive-area evolution of the infinite SU(2) class heat
+16
+
+[7] Lluis Eriksson. Machine-checked positive-area evolution of the infinite SU(2) class heat
 kernel and Migdal face amplitudes. AIRR.SCIENCE Record ARR-2026-4H8JZ663XA9XCBMN,
 2026. https://airr.science/papers/ARR-2026-4H8JZ663XA9XCBMN/.
 [8] Lluis Eriksson. Self-contained Haar and differential descent at an SU(2) crossing: Gaugecompensated flows, the exact Cq –CDHK obstruction, and a four-edge Ward identity.
@@ -2136,6 +2215,6 @@ papers/ARR-2026-5V5K6T6DQT9J8SY6/.
 [10] Y. M. Makeenko and A. A. Migdal. Exact equation for the loop average in multicolor QCD.
 Physics Letters B, 88(1–2):135–137, 1979.
 
-16
+17
 
 
